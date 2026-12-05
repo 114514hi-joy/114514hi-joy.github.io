@@ -10,7 +10,7 @@
 :root{
   --bg:#0e100f; --bg2:#151816; --bg3:#1c201d;
   --fg:#ece6d6; --mute:#8d9186; --line:rgba(236,230,214,.14);
-  --red:#e0533b; --jade:#8fb7a3; --gold:#d9b46a;
+  --red:#e0533b; --red-ink:#c2412a; --jade:#8fb7a3; --gold:#d9b46a;
   --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
   --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
@@ -19,7 +19,7 @@
 [data-theme="paper"]{
   --bg:#efeadd; --bg2:#e6e0d1; --bg3:#ddd6c4;
   --fg:#1d211d; --mute:#6a6f64; --line:rgba(29,33,29,.16);
-  --red:#b83a27; --jade:#4f705f; --gold:#9a7424;
+  --red:#b83a27; --red-ink:#a3301f; --jade:#4f705f; --gold:#9a7424;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -79,6 +79,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;op
 .mq span::after{content:"✦";color:var(--red);margin-left:48px;font-size:.6em;vertical-align:middle}
 @keyframes mq{to{transform:translateX(-50%)}}
 
+/* anchor offset under fixed header */
+section[id]{scroll-margin-top:96px}
+@media(max-width:760px){
+  section[id]{scroll-margin-top:74px}
+  .nav{gap:10px;font-size:12px}
+  .nav a:nth-child(1),.nav a:nth-child(3),.nav a:nth-child(4),.nav a.hide-s{display:none}
+  .brand{font-size:13px;gap:7px;letter-spacing:.03em;white-space:nowrap}
+  .brand i{width:24px;height:24px;font-size:12px;flex:none}
+  .tg{font-size:12px;padding:6px 10px;letter-spacing:.02em}
+}
+
 /* sections */
 section{padding-block:clamp(72px,11vw,148px)}
 .sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:clamp(36px,5vw,72px);flex-wrap:wrap}
@@ -101,7 +112,7 @@ section{padding-block:clamp(72px,11vw,148px)}
 .wt div{text-align:center;font-family:var(--serif);color:#ece6d6}
 .wt small{display:block;font-size:9px;color:#8d9186;margin-bottom:10px}
 .wt b{display:block;writing-mode:vertical-rl;margin:0 auto;font-size:clamp(10px,1.05vw,15px);letter-spacing:.18em;line-height:1.3}
-.wt u{display:inline-block;margin-top:12px;text-decoration:none;color:#fff;background:var(--red);font-size:10px;padding:2px 6px}
+.wt u{display:inline-block;margin-top:12px;text-decoration:none;color:#fff;background:var(--red-ink);font-size:12px;padding:3px 8px}
 /* ink */
 .vis svg.ink{width:78%;height:auto}
 /* bazi */
@@ -124,7 +135,7 @@ section{padding-block:clamp(72px,11vw,148px)}
 
 /* contact */
 .ct{background:var(--fg);color:var(--bg);padding-block:clamp(72px,10vw,130px)}
-.ct .mono{color:rgba(14,16,15,.55)}
+.ct .mono{color:rgba(14,16,15,.7)}
 [data-theme="paper"] .ct .mono{color:rgba(239,234,221,.6)}
 .ct h2{font-family:var(--serif);font-weight:900;font-size:clamp(46px,9.5vw,150px);line-height:1.05;margin:20px 0 40px}
 .ct h2 em{font-style:normal;color:var(--red)}
@@ -159,8 +170,27 @@ section{padding-block:clamp(72px,11vw,148px)}
 .fs-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .fs-cp{border:1px solid var(--line);background:none;color:var(--fg);padding:12px 20px;border-radius:99px;font-size:14px;cursor:pointer;transition:.25s}
 .fs-cp:hover{border-color:var(--fg)}
-.btn{display:inline-flex;gap:8px;align-items:center;background:var(--red);color:#fff;padding:13px 26px;border-radius:99px;font-size:15px}
+.btn{display:inline-flex;gap:8px;align-items:center;background:var(--red-ink);color:#fff;padding:13px 26px;border-radius:99px;font-size:15px}
 .btn:hover{filter:brightness(1.12)}
+
+/* letter */
+.lt{border:1px solid var(--line);background:var(--bg2);padding:clamp(24px,4vw,52px);display:grid;gap:clamp(22px,3vw,34px);position:relative;overflow:hidden}
+.lt::after{content:"";position:absolute;inset:auto -8% -60% -8%;height:70%;background:radial-gradient(ellipse at 50% 100%,rgba(224,83,59,.13),transparent 66%);pointer-events:none}
+.lt-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap}
+.lt-t{font-family:var(--serif);font-weight:900;font-size:clamp(30px,5vw,60px);line-height:1.15;margin-top:10px}
+.lt-t em{font-style:normal;color:var(--red)}
+.lt-sub{color:var(--mute);font-size:clamp(14px,1.5vw,17px);line-height:1.85;max-width:30em;margin-top:14px}
+.lt-tag{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gold);border:1px solid var(--line);border-radius:99px;padding:7px 15px;white-space:nowrap}
+.lt-body{display:grid;grid-template-columns:1fr auto;gap:clamp(22px,3.4vw,44px);align-items:center}
+.lt-note{list-style:none;display:grid;gap:11px;color:var(--mute);font-size:15px;line-height:1.75}
+.lt-note li{display:flex;gap:12px;align-items:baseline}
+.lt-note i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--red);flex:none;border:1px solid var(--line);border-radius:50%;width:23px;height:23px;display:grid;place-items:center;line-height:1}
+.lt-acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.lt-btn{display:inline-flex;align-items:center;gap:10px;background:var(--red-ink);color:#fff;padding:19px 40px;border-radius:99px;font-size:clamp(16px,1.8vw,20px);font-weight:600;letter-spacing:.02em;transition:.25s}
+.lt-btn:hover{filter:brightness(1.12);transform:translateY(-2px)}
+.lt-meta{display:flex;gap:8px;flex-wrap:wrap}
+.lt-hint{margin-top:-6px;color:var(--mute);font-size:14px;line-height:1.7;border-left:2px solid var(--line);padding-left:14px}
+.lt-meta span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 13px}
 .pg{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-block:34px;font-family:var(--serif);font-size:clamp(16px,2vw,24px)}
 .pg a:hover{color:var(--red)}
 
@@ -178,6 +208,9 @@ section{padding-block:clamp(72px,11vw,148px)}
   .pr{grid-template-columns:1fr}
   .nav a.hide-m{display:none}
   .banner .vis{aspect-ratio:4/3}
+  .lt-body{grid-template-columns:1fr}
+  .lt-acts{justify-content:flex-start}
+  .lt-btn{width:100%;justify-content:center}
 }
 /* ===== 手表 / 超小屏（≤380px CSS 宽，如 189×248、360 缩放前的真实视口）===== */
 @media(max-width:380px){
@@ -187,7 +220,7 @@ section{padding-block:clamp(72px,11vw,148px)}
   .hd{padding:8px var(--gut);position:absolute;mix-blend-mode:normal;color:var(--fg)}
   .brand{font-size:12px;gap:6px;letter-spacing:.04em}.brand i{width:20px;height:20px;font-size:11px}
   .brand span,.brand{white-space:nowrap}
-  .nav{gap:8px;font-size:11px}.nav a:nth-child(2),.nav a:nth-child(3){display:none}
+  .nav{gap:8px;font-size:11px}.nav a:nth-child(3),.nav a:nth-child(4),.nav a.hide-s{display:none}
   .tg{padding:3px 7px;font-size:10px}
   .hero{min-height:0;padding-top:64px;padding-bottom:32px;gap:10px}
   .hero::before{width:120%;right:-40%;top:2%;opacity:.55}
@@ -214,6 +247,9 @@ section{padding-block:clamp(72px,11vw,148px)}
   .cl{padding-block:24px;gap:20px}.cl aside strong{font-size:22px}.cl aside div{font-size:10px;padding-left:8px}
   .cb h2{font-size:17px}.cb blockquote{font-size:15px;padding-left:12px}
   .dl{padding:14px}.fs-item{padding:16px;gap:12px}.fs-info h3{font-size:17px}.fs-cp{padding:8px 14px;font-size:12px}.btn{padding:9px 16px;font-size:12px}
+  .lt{padding:18px}.lt-t{font-size:26px}.lt-sub{font-size:12px}.lt-tag{display:none}
+  .lt-note{font-size:12px;gap:8px}.lt-note i{width:19px;height:19px;font-size:10px}
+  .lt-btn{padding:14px 20px;font-size:14px}.lt-meta span{font-size:9px;padding:3px 9px}
   .pg{font-size:13px;flex-direction:column;gap:8px}
   .nav a,.tg{white-space:nowrap}
   .sh .mono{display:none}
@@ -238,7 +274,7 @@ body.ui-leaving{opacity:0;transform:scale(.985)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="28"/></filter></defs></svg>
 <header class="hd">
   <a class="brand" href="#home" aria-label="回到首页"><i>寒</i>寒彻歌未竟</a>
-  <nav class="nav"><a href="#work">作品</a><a href="#share">文件分享</a><a href="#contact">联系</a><a class="hide-m" href="https://github.com/114514hi-joy" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="tg" id="tg" aria-label="切换明暗">墨 / 纸</button><button class="tg ui-tg" id="uiTg" aria-label="切换为 dsh 纸纹版界面">dsh版</button></nav>
+  <nav class="nav"><a href="#work">作品</a><a href="#letter">给妈妈的信</a><a href="#share">文件分享</a><a href="#contact">联系</a><a class="hide-m" href="https://github.com/114514hi-joy" target="_blank" rel="noopener noreferrer">GitHub ↗</a><button class="tg" id="tg" aria-label="切换明暗">墨 / 纸</button><button class="tg ui-tg" id="uiTg" aria-label="切换为 dsh 纸纹版界面">dsh版</button></nav>
 </header>
 
 <main>
@@ -277,6 +313,33 @@ body.ui-leaving{opacity:0;transform:scale(.985)}
       <div><div class="mono tp">Android & WearOS · Liquid Glass</div><h3>体感</h3><p>iOS 26 液态玻璃质感传感器工作台。集成指南针、海拔、光度、体感与声音五件套，双端自适应与灵动触控反馈。</p><span class="more">读设计故事 →</span></div>
       <div class="vis"><span class="cap mono">iOS 26 Liquid Glass</span><div class="wt" style="background:radial-gradient(circle at 25% 20%,rgba(56,189,248,.35),transparent 58%),#060d1f;border-color:rgba(255,255,255,.32)"><div style="width:84%;display:grid;gap:5px;text-align:left"><small style="margin:0;color:#38bdf8">体感 · LIVE 5</small><span style="display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.35);padding:4px 7px;border-radius:99px;font-size:9px;color:#f8fafc">指南针 · 042° 东北</span><span style="display:block;background:rgba(255,255,255,.06);border:1px solid rgba(52,211,153,.4);padding:4px 7px;border-radius:99px;font-size:9px;color:#cbd5e1">海拔 · 039.6 m</span></div></div></div></a>
   </section>
+
+<section class="shell" id="letter">
+  <div class="sh rv"><h2>一封写给你的信</h2><div class="mono">For mom · Android APK</div></div>
+  <div class="lt rv">
+    <div class="lt-hd">
+      <div>
+        <div class="mono">2026 生日 · 致妈妈</div>
+        <h3 class="lt-t">致妈妈的<em>生日信</em></h3>
+        <p class="lt-sub">一封只会存在你手机里的信。打开就能读，读完还能再看；没有广告、不联网、不上传任何东西。</p>
+      </div>
+      <div class="lt-tag">安卓手机专用 · Android 8.0 以上</div>
+    </div>
+    <div class="lt-body">
+      <ul class="lt-note">
+        <li><i>1</i><span>点下面的按钮，把安装包下到手机里。</span></li>
+        <li><i>2</i><span>下完点开，选「允许安装」，装好图标叫「致妈妈的生日信」。</span></li>
+        <li><i>3</i><span>打开就是那封信，点一下信纸会拆开，还会撒礼花。</span></li>
+      </ul>
+      <div class="lt-acts">
+        <a class="lt-btn" href="downloads/mom-birthday-letter-v1.0.apk" download="致妈妈的生日信-v1.0.apk">下载安装包 ↓</a>
+        <button type="button" class="fs-cp" data-file="downloads/mom-birthday-letter-v1.0.apk">复制下载链接</button>
+      </div>
+    </div>
+    <p class="lt-hint">如果在微信里打不开，点右上角「⋯」→「在浏览器打开」，再点下载。</p>
+    <div class="lt-meta"><span>APK · 10.19 MB</span><span>v1.0</span><span>Android 8.0+</span><span>完全离线</span></div>
+  </div>
+</section>
 
   <section class="shell" id="share">
     <div class="sh rv"><h2>文件分享专区</h2><div class="mono">File share · Direct download</div></div>
