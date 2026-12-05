@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>给妈的生日信 · 手机小软件</title>
+  <meta name="theme-color" content="#fdf6ec">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%23fbf2e6'/%3E%3Crect x='20' y='32' width='68' height='44' rx='7' fill='%23FFFCF7' stroke='%23D4A359' stroke-width='3.5'/%3E%3Cpath d='M22 35 L54 57 L86 35' stroke='%23D4A359' stroke-width='3.5' fill='none'/%3E%3Ccircle cx='54' cy='57' r='12' fill='%23C85A53'/%3E%3C/svg%3E">
+  <script src="assets/tailwind-3.4.17.js"></script>
+  <script src="assets/confetti.min.js"></script>
+  <style>
+    :root {
+      --bg-top: #fdf6ec;
+      --bg-bottom: #f3e4d3;
+      --paper-cream: #fffcf7;
+      --paper-sage: #f6faf6;
+      --ink-main: #3b2f2f;
+      --ink-sub: #6e5a52;
+      --accent-rose: #c85a53;
+      --accent-rose-dark: #a83c35;
+      /* 白字按钮用：比 --accent-rose 深一档，白字对比度 5.6:1 */
+      --btn-rose: #b0433c;
+      --btn-rose-dark: #96352f;
+      --accent-gold: #d4a359;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* 固定顶栏不压住锚点标题 */
+    section[id] {
+      scroll-margin-top: 88px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, #f8ecdd 48%, var(--bg-bottom) 100%);
+      color: var(--ink-main);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-serif-cn {
+      font-family: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "Source Han Serif SC", Georgia, serif;
+    }
+
+    /* 手机样机边框 */
+    .phone-frame {
+      background: #231c1a;
+      border-radius: 42px;
+      padding: 11px;
+      box-shadow:
+        0 30px 70px rgba(72, 42, 28, 0.24),
+        0 8px 20px rgba(72, 42, 28, 0.12),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.12);
+    }
+
+    .phone-screen {
+      background: linear-gradient(180deg, #fdf6ec 0%, #f3e4d3 100%);
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .wax-seal-btn {
+      background: radial-gradient(circle at 32% 32%, #e06b63, #c85a53 65%, #9c342e 100%);
+      box-shadow:
+        0 8px 20px rgba(181, 63, 56, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+      border: none;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow: 0 12px 24px rgba(181, 63, 56, 0.45);
+    }
+
+    .letter-lines {
+      background-color: var(--paper-cream);
+      background-image: linear-gradient(to bottom, transparent 96%, rgba(212, 163, 89, 0.14) 97%);
+      background-size: 100% 2.3rem;
+    }
+
+    .letter-lines.theme-sage {
+      background-color: var(--paper-sage);
+      background-image: linear-gradient(to bottom, transparent 96%, rgba(122, 158, 134, 0.15) 97%);
+    }
+
+    .letter-lines.large-text {
+      background-size: 100% 2.75rem;
+    }
+
+    .letter-lines.large-text .letter-text p {
+      font-size: 1.16rem;
+      line-height: 2.75rem;
+    }
+
+    .letter-text p {
+      font-size: 1rem;
+      line-height: 2.3rem;
+      text-indent: 2em;
+      margin: 0;
+    }
+
+    @keyframes pulseGentle {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .pulse-gentle {
+      animation: pulseGentle 3.2s ease-in-out infinite;
+    }
+
+    .glass-card {
+      background: rgba(255, 252, 247, 0.84);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 163, 89, 0.26);
+      box-shadow: 0 12px 32px rgba(84, 52, 36, 0.07);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .pulse-gentle { animation: none; }
+      .wax-seal-btn { transition: none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Toast 提示 -->
+  <div id="toast" role="status" aria-live="polite" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] px-5 py-2.5 rounded-full bg-[#3b2f2f] text-[#fffcf7] text-sm shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    提示信息
+  </div>
+
+  <!-- 顶部导航栏 -->
+  <header class="sticky top-0 z-40 bg-[#fdf6ec]/85 backdrop-blur-md border-b border-[#e8d8c5]/70">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <!-- 应用自定义矢量图标 -->
+        <div class="w-9 h-9 rounded-xl bg-[#fbf2e6] border border-[#e3cca9] shadow-sm flex items-center justify-center overflow-hidden">
+          <svg class="w-7 h-7" viewBox="0 0 108 108" fill="none">
+            <rect x="16" y="30" width="76" height="48" rx="7" fill="#FFFCF7" stroke="#D4A359" stroke-width="3.5"/>
+            <path d="M18 33 L54 57 L90 33" stroke="#D4A359" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="54" cy="56" r="13" fill="#C85A53"/>
+            <path d="M54 62.5L52.8 61.4C49.5 58.4 47.4 56.5 47.4 54.1C47.4 52.2 48.9 50.7 50.8 50.7C51.9 50.7 53 51.2 54 52.1C55 51.2 56.1 50.7 57.2 50.7C59.1 50.7 60.6 52.2 60.6 54.1C60.6 56.5 58.5 58.4 55.2 61.4L54 62.5Z" fill="#FFF9F2"/>
+          </svg>
+        </div>
+        <span class="font-serif-cn font-bold text-base sm:text-lg text-[#3b2f2f] tracking-wide">给妈的生日信</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-6 text-sm text-[#6e5a52]">
+        <a href="#features" class="px-2 py-2 hover:text-[#a83c35] transition">小功能</a>
+        <a href="#install-guide" class="px-2 py-2 hover:text-[#a83c35] transition">怎么安装</a>
+      </nav>
+
+      <button id="navReadBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-[#b0433c] hover:bg-[#96352f] text-white shadow-sm transition cursor-pointer shrink-0">
+        直接看信
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero 主视觉区 -->
+  <main id="top" class="max-w-5xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+      <!-- 左侧：应用介绍与下载按钮 -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#c85a53]/10 border border-[#c85a53]/20 text-[#a83c35] text-xs font-medium tracking-wider">
+          <span>2026.12.04 · 补上的生日信</span>
+        </div>
+
+        <h1 class="font-serif-cn text-3xl sm:text-4xl lg:text-[2.75rem] font-bold text-[#3b2f2f] leading-[1.38] lg:leading-[1.38] mt-5 tracking-wide">
+          妈，给你做了个<br>看信的小软件
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#6e5a52] leading-relaxed mt-4 max-w-xl mx-auto lg:mx-0">
+          答应你的生日信拖了几天，索性顺手折腾了个安卓小应用。装到手机上就能直接打开看，没广告也不用流量，想看的时候随时能翻出来。
+        </p>
+
+        <!-- 主操作按钮组 -->
+        <div class="mt-7 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5">
+          <a id="heroDownloadBtn" href="downloads/mom-birthday-letter-v1.0.apk" download="致妈妈的生日信-v1.0.apk" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-2xl bg-[#b0433c] hover:bg-[#96352f] text-white font-semibold text-base shadow-lg shadow-[#b0433c]/25 transition cursor-pointer">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>下载装到手机上</span>
+          </a>
+
+          <button id="heroReadBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[#fffcf7] hover:bg-white text-[#5c4b45] font-semibold text-base border border-[#e3cca9] shadow-sm transition cursor-pointer">
+            <span>嫌麻烦？点这里直接看</span>
+          </button>
+        </div>
+
+        <!-- 版本信息小标签 -->
+        <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs text-[#8a756c]">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#6da37a]"></span>
+            自己做的 v1.0 · 10.19 MB
+          </span>
+          <span>安卓手机直接装</span>
+          <span>没广告 · 不用流量</span>
+        </div>
+      </div>
+
+      <!-- 右侧：可交互安卓手机实机预览 -->
+      <div class="lg:col-span-5 flex flex-col items-center">
+        <div class="phone-frame w-full max-w-[300px]">
+          <div class="phone-screen h-[540px] flex flex-col">
+            <!-- 模拟安卓状态栏 -->
+            <div class="h-8 px-5 flex items-center justify-between text-[12px] text-[#7a665e] shrink-0">
+              <span class="font-medium">23:00</span>
+              <div class="w-16 h-4 rounded-full bg-[#231c1a]/90"></div>
+              <span>5G 100%</span>
+            </div>
+
+            <!-- 手机内部：未拆封信封预览 -->
+            <div id="phoneEnvelopeState" class="flex-1 px-4 pb-5 flex flex-col items-center justify-center">
+              <div class="w-full rounded-2xl bg-gradient-to-br from-[#fffaf2] to-[#f5e6d3] border border-[#d4a359]/35 shadow-md p-5 text-center relative overflow-hidden">
+                <svg class="w-full h-11 absolute top-0 left-0 opacity-30 pointer-events-none" viewBox="0 0 260 50" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M0,0 L130,42 L260,0" fill="none" stroke="#c59252" stroke-width="1.5"/>
+                </svg>
+
+                <span class="inline-block mt-2 px-3 py-1 rounded-full text-[12px] tracking-widest bg-[#c85a53]/10 text-[#a83c35]">
+                  一封补寄的生日信
+                </span>
+                <h2 class="font-serif-cn text-lg font-bold text-[#3b2f2f] mt-3">
+                  亲爱的妈妈 · 生日快乐
+                </h2>
+                <p class="font-serif-cn text-[13px] text-[#5c4b45] mt-2 leading-relaxed">
+                  虽然生日已经过去几天了，<br>但这封认真写给你的信，现在送达。
+                </p>
+
+                <div class="my-6 flex justify-center">
+                  <button id="phoneOpenBtn" type="button" class="wax-seal-btn pulse-gentle w-20 h-20 rounded-full flex flex-col items-center justify-center text-[#fff9f2] cursor-pointer">
+                    <svg class="w-6 h-6 mb-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                    <span class="font-serif-cn text-[12px] tracking-widest font-semibold">点击拆信</span>
+                  </button>
+                </div>
+
+                <div class="font-serif-cn text-[12px] text-[#7a665e]">
+                  2026年12月4日 · 你的儿子
+                </div>
+              </div>
+              <p class="text-[12px] text-[#7a665e] mt-3">点上面那个红印章，可以先看看长啥样</p>
+            </div>
+
+            <!-- 手机内部：展开信纸预览 -->
+            <div id="phoneLetterState" class="hidden flex-1 px-3.5 pb-4 flex flex-col overflow-hidden">
+              <div class="flex items-center justify-between mb-2">
+                <button id="phoneBackBtn" type="button" class="px-3 py-1.5 rounded-full text-[12px] bg-white/85 text-[#5c4b45] border border-[#e5d5c3] cursor-pointer">
+                  ← 合上
+                </button>
+                <button id="phoneExpandBtn" type="button" class="px-3 py-1.5 rounded-full text-[12px] bg-[#b0433c] text-white cursor-pointer">
+                  全屏阅读
+                </button>
+              </div>
+              <div class="flex-1 rounded-2xl bg-[#fffcf7] border border-[#ebd9c3] p-4 overflow-y-auto shadow-sm font-serif-cn text-[#3b2f2f]">
+                <div class="flex items-start justify-between mb-2">
+                  <div class="font-bold text-sm">亲爱的妈妈：</div>
+                  <span class="text-base">🎂</span>
+                </div>
+                <p class="text-[12px] leading-6 indent-6">先补祝你一个生日快乐！</p>
+                <p class="text-[12px] leading-6 indent-6 mt-1">虽然生日已经过去几天了，但是答应给你的信可不能忘，现在给你补上。</p>
+                <p class="text-[12px] leading-6 indent-6 mt-1">平时我整天待在学校，早上早早出门，晚上又十一二点才回来，回来有时还有作业，总是找不到机会跟你深聊。其实我一直知道你很辛苦，每天晚上都会在餐桌旁等我——我曾问过其他的同学，回家还吃饭吗，得到的回答几乎都是：不吃。每天晚上，你都会给我带几个烧饼回来，自己累了一天回来还要给我弄饭，而我却从未说过一声谢谢。有的时候我学完习回来、压力大的时候，可能会有点急，不小心向你发脾气，或者敷衍你几句，事后其实挺后悔的，感谢你一直包容我。</p>
+                <p class="text-[12px] leading-6 indent-6 mt-1">其实我现在已经不小了，你也别太为我的学习和作息焦虑了。新的一岁，希望你别总是围着我或家里转，多留点时间做自己喜欢的事，多买一些自己喜欢的东西，每天都要开开心心哒〜</p>
+                <div class="mt-3 text-[12px]">
+                  <div class="indent-6">祝</div>
+                  <div class="font-semibold text-[#a83c35]">身体健康，万事如意，天天开心！</div>
+                </div>
+                <div class="mt-3 text-right text-[11px] text-[#6e5a52]">
+                  <div class="font-semibold text-[#3b2f2f]">你的儿子</div>
+                  <div>2026年12月4日</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- 应用特色区 -->
+  <section id="features" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="text-center mb-8">
+      <h2 class="font-serif-cn text-2xl sm:text-3xl font-bold text-[#3b2f2f]">顺手加了几个小功能</h2>
+      <p class="text-sm text-[#7a665e] mt-2">怕你用着费劲，特意调简单了</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-[#c85a53]/10 flex items-center justify-center text-xl mb-3">✉️</div>
+        <h3 class="font-serif-cn font-bold text-base text-[#3b2f2f]">点印章拆信</h3>
+        <p class="text-xs sm:text-sm text-[#7a665e] mt-1.5 leading-relaxed">
+          打开先是个信封，点一下红色印章就能展开信纸，还顺带放个礼花。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-[#d4a359]/15 flex items-center justify-center text-xl mb-3">🔍</div>
+        <h3 class="font-serif-cn font-bold text-base text-[#3b2f2f]">能一键调大字</h3>
+        <p class="text-xs sm:text-sm text-[#7a665e] mt-1.5 leading-relaxed">
+          嫌字小的话，点上面“大字阅读”就能直接放大，看着不累眼睛。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-[#7a9e86]/15 flex items-center justify-center text-xl mb-3">🎨</div>
+        <h3 class="font-serif-cn font-bold text-base text-[#3b2f2f]">换护眼底色</h3>
+        <p class="text-xs sm:text-sm text-[#7a665e] mt-1.5 leading-relaxed">
+          除了默认的暖色信纸，还能一键换成淡绿色的护眼背景。
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="w-10 h-10 rounded-xl bg-[#c85a53]/10 flex items-center justify-center text-xl mb-3">📱</div>
+        <h3 class="font-serif-cn font-bold text-base text-[#3b2f2f]">没广告不占地方</h3>
+        <p class="text-xs sm:text-sm text-[#7a665e] mt-1.5 leading-relaxed">
+          纯本地小软件，不用联网也没乱七八糟的弹窗，装上就能用。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 给妈妈的简易安装步骤 -->
+  <section id="install-guide" class="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+    <div class="glass-card rounded-3xl p-6 sm:p-10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-7">
+        <div>
+          <h2 class="font-serif-cn text-2xl font-bold text-[#3b2f2f]">怎么装到手机上</h2>
+          <p class="text-xs sm:text-sm text-[#7a665e] mt-1">三步就能装好，别被手机的安全弹窗吓到</p>
+        </div>
+        <span class="text-xs text-[#a83c35] bg-[#c85a53]/10 px-3 py-1 rounded-full self-start sm:self-auto">
+          仅适用于安卓手机
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-[#fffaf2] border border-[#ebd9c3] p-5">
+          <div class="w-8 h-8 rounded-full bg-[#b0433c] text-white font-bold text-sm flex items-center justify-center mb-3">1</div>
+          <h3 class="font-bold text-sm sm:text-base text-[#3b2f2f]">点击下载安装包</h3>
+          <p class="text-xs sm:text-sm text-[#7a665e] mt-1.5 leading-relaxed">
+            点上面红色的“下载装到手机上”按钮；要是在微信里下不动，点右上角“…”选<strong>在浏览器打开</strong>再下。
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#fffaf2] border border-[#ebd9c3] p-5">
+          <div class="w-8 h-8 rounded-full bg-[#b0433c] text-white font-bold text-sm flex items-center justify-center mb-3">2</div>
+          <h3 class="font-bold text-sm sm:text-base text-[#3b2f2f]">允许安装并确认</h3>
+          <p class="text-xs sm:text-sm text-[#7a665e] mt-1.5 leading-relaxed">
+            下好后点开安装包。因为是我自己做的没上架应用商店，手机要是提示“未知来源”或“风险”，直接点<strong>继续安装</strong>就行，放心没毒。
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-[#fffaf2] border border-[#ebd9c3] p-5">
+          <div class="w-8 h-8 rounded-full bg-[#b0433c] text-white text-sm font-bold flex items-center justify-center mb-3">3</div>
+          <h3 class="font-bold text-sm sm:text-base text-[#3b2f2f]">点开桌面图标拆信</h3>
+          <p class="text-xs sm:text-sm text-[#7a665e] mt-1.5 leading-relaxed">
+            装完回手机桌面，找那个红色小信封图标<strong>“致妈妈的生日信”</strong>，点开就能看啦。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-12 text-center">
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <button id="footerCelebrateBtn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-[#f4e0c7] hover:bg-[#edd2b0] text-[#7c4d25] transition cursor-pointer">
+        ✨ 放个礼花
+      </button>
+      <button id="footerCopyBtn" type="button" class="px-4 py-2 rounded-full text-xs font-semibold bg-white/80 hover:bg-white text-[#5c4b45] border border-[#e5d5c3] transition cursor-pointer">
+        复制下载链接
+      </button>
+    </div>
+    <p class="text-xs text-[#9c877e] mt-4">
+      就做这么个小玩意，生日快乐 · 2026年12月4日
+    </p>
+    <p class="text-xs mt-3">
+      <a href="index.html" class="inline-block px-3 py-2.5 text-[#a83c35] border-b border-[#c85a53]/40 hover:border-[#c85a53]">← 回到寒彻歌未竟</a>
+    </p>
+  </footer>
+
+  <!-- 弹窗 1：APK 下载与配置弹窗 -->
+  <div id="downloadModal" class="hidden fixed inset-0 z-50 bg-[#2b1f1a]/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-[#fffcf7] border border-[#e5d2bc] shadow-2xl p-6 sm:p-7 relative">
+      <button id="closeDownloadModal" type="button" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#f5e6d3]/70 hover:bg-[#f5e6d3] text-[#5c4b45] flex items-center justify-center cursor-pointer" aria-label="关闭弹窗">
+        ✕
+      </button>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-12 h-12 rounded-2xl bg-[#fbf2e6] border border-[#e3cca9] flex items-center justify-center shrink-0">
+          <span class="text-2xl">📱</span>
+        </div>
+        <div>
+          <h3 class="font-serif-cn font-bold text-lg text-[#3b2f2f]">下载到手机上</h3>
+          <p class="text-xs text-[#8a756c]">安卓安装包 · v1.0 · 10.19 MB</p>
+        </div>
+      </div>
+
+      <p class="text-sm text-[#5c4b45] leading-relaxed">
+        点下面按钮就能下载安装包。装到手机上就能一直看；要是嫌安装麻烦，第二个按钮直接在线看，内容一模一样。
+      </p>
+
+      <div class="mt-5 space-y-2.5">
+        <a id="directApkBtn" href="downloads/mom-birthday-letter-v1.0.apk" download="致妈妈的生日信-v1.0.apk" class="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#b0433c] hover:bg-[#96352f] text-white font-semibold text-sm shadow-md transition cursor-pointer">
+          <span>⬇️ 开始下载 APK 安装包</span>
+        </a>
+
+        <button id="modalCopyBtn2" type="button" class="w-full py-2.5 rounded-xl bg-white hover:bg-[#fffaf2] text-[#5c4b45] border border-[#e5d5c3] font-medium text-xs transition cursor-pointer">
+          复制下载链接（发微信更容易打开）
+        </button>
+
+        <button id="modalFallbackReadBtn" type="button" class="w-full py-3 rounded-xl bg-[#f4e0c7] hover:bg-[#edd2b0] text-[#7c4d25] font-semibold text-sm transition cursor-pointer">
+          不折腾安装了，直接在线看
+        </button>
+      </div>
+
+      <p class="text-[11px] text-[#9c877e] mt-4 leading-relaxed">
+        提示：微信里点下载可能没反应，点右上角「⋯」→「在浏览器打开」，再点下载就行。
+      </p>
+    </div>
+  </div>
+
+  <!-- 弹窗 2：全屏在线拆信阅读器 -->
+  <div id="letterModal" class="hidden fixed inset-0 z-50 bg-[#f6eadc]/95 backdrop-blur-md overflow-y-auto py-6 px-4 sm:py-10">
+    <div class="max-w-2xl mx-auto">
+      <!-- 顶部工具栏 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <button id="closeLetterModal" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white/90 hover:bg-white text-[#5c4b45] border border-[#e5d5c3] shadow-sm cursor-pointer">
+          <span>←</span>
+          <span>返回下载页</span>
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="modalFontBtn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white/90 hover:bg-white text-[#5c4b45] border border-[#e5d5c3] shadow-sm cursor-pointer">
+            大字阅读
+          </button>
+          <button id="modalThemeBtn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-white/90 hover:bg-white text-[#5c4b45] border border-[#e5d5c3] shadow-sm cursor-pointer">
+            素雅绿笺
+          </button>
+          <button id="modalCopyBtn" type="button" class="px-3.5 py-2 rounded-full text-xs sm:text-sm bg-[#b0433c] hover:bg-[#96352f] text-white shadow-sm cursor-pointer">
+            复制全文
+          </button>
+        </div>
+      </div>
+
+      <!-- 完整信纸 -->
+      <article id="modalLetterPaper" class="letter-lines font-serif-cn rounded-2xl sm:rounded-3xl px-6 py-8 sm:px-11 sm:py-11 border border-[#ebd9c3] shadow-xl">
+        <div class="hidden sm:flex flex-col items-center justify-center w-16 h-20 border-2 border-dashed border-[#d4a359]/50 rounded-lg bg-[#fdf5e8]/70 float-right ml-4 mb-2 select-none">
+          <span class="text-xl">🎂</span>
+          <span class="text-[12px] text-[#8a756c] tracking-wider mt-1">生日快乐</span>
+        </div>
+
+        <div class="text-lg sm:text-xl font-bold text-[#3b2f2f] mb-4">
+          亲爱的妈妈：
+        </div>
+
+        <div class="letter-text space-y-2 text-[#3b2f2f]">
+          <p>先补祝你一个生日快乐！</p>
+          <p>虽然生日已经过去几天了，但是答应给你的信可不能忘，现在给你补上。</p>
+          <p>平时我整天待在学校，早上早早出门，晚上又十一二点才回来，回来有时还有作业，总是找不到机会跟你深聊。其实我一直知道你很辛苦，每天晚上都会在餐桌旁等我——我曾问过其他的同学，回家还吃饭吗，得到的回答几乎都是：不吃。每天晚上，你都会给我带几个烧饼回来，自己累了一天回来还要给我弄饭，而我却从未说过一声谢谢。有的时候我学完习回来、压力大的时候，可能会有点急，不小心向你发脾气，或者敷衍你几句，事后其实挺后悔的，感谢你一直包容我。</p>
+          <p>其实我现在已经不小了，你也别太为我的学习和作息焦虑了。新的一岁，希望你别总是围着我或家里转，多留点时间做自己喜欢的事，多买一些自己喜欢的东西，每天都要开开心心哒〜</p>
+        </div>
+
+        <div class="mt-6 text-[#3b2f2f]">
+          <div class="letter-text"><p>祝</p></div>
+          <div class="text-base sm:text-lg font-semibold mt-1 text-[#a83c35] tracking-wide">
+            身体健康，万事如意，天天开心！
+          </div>
+        </div>
+
+        <div class="mt-8 text-right text-[#4d3e39] space-y-1">
+          <div class="text-base sm:text-lg font-semibold">你的儿子</div>
+          <div class="text-sm text-[#7a665e]">2026年12月4日</div>
+        </div>
+
+        <div class="mt-9 pt-6 border-t border-[#e8d8c5] flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span class="text-xs sm:text-sm text-[#8a756c]">2026年12月4日</span>
+          <button id="modalCelebrateBtn" type="button" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#f4e0c7] hover:bg-[#edd2b0] text-[#7c4d25] transition cursor-pointer">
+            ✨ 放个礼花
+          </button>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('toast');
+      const phoneEnvelopeState = document.getElementById('phoneEnvelopeState');
+      const phoneLetterState = document.getElementById('phoneLetterState');
+      const phoneOpenBtn = document.getElementById('phoneOpenBtn');
+      const phoneBackBtn = document.getElementById('phoneBackBtn');
+      const phoneExpandBtn = document.getElementById('phoneExpandBtn');
+
+      const downloadModal = document.getElementById('downloadModal');
+      const heroDownloadBtn = document.getElementById('heroDownloadBtn');
+      const closeDownloadModal = document.getElementById('closeDownloadModal');
+      const modalFallbackReadBtn = document.getElementById('modalFallbackReadBtn');
+      const directApkBtn = document.getElementById('directApkBtn');
+
+      const letterModal = document.getElementById('letterModal');
+      const navReadBtn = document.getElementById('navReadBtn');
+      const heroReadBtn = document.getElementById('heroReadBtn');
+      const closeLetterModal = document.getElementById('closeLetterModal');
+      const modalFontBtn = document.getElementById('modalFontBtn');
+      const modalThemeBtn = document.getElementById('modalThemeBtn');
+      const modalCopyBtn = document.getElementById('modalCopyBtn');
+      const modalCopyBtn2 = document.getElementById('modalCopyBtn2');
+      const footerCopyBtn = document.getElementById('footerCopyBtn');
+      const modalCelebrateBtn = document.getElementById('modalCelebrateBtn');
+      const modalLetterPaper = document.getElementById('modalLetterPaper');
+      const footerCelebrateBtn = document.getElementById('footerCelebrateBtn');
+
+      let toastTimer = null;
+      let isLargeText = false;
+      let isSageTheme = false;
+
+      const APK_URL = new URL(directApkBtn.getAttribute('href'), location.href).href;
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.remove('opacity-0', 'pointer-events-none');
+        toast.classList.add('opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0', 'pointer-events-none');
+        }, 2300);
+      }
+
+      function fireConfetti() {
+        if (typeof confetti !== 'function') return;
+        confetti({
+          particleCount: 68,
+          spread: 74,
+          origin: { y: 0.6 },
+          colors: ['#c85a53', '#d4a359', '#f2b880', '#e88d72', '#fff1d6']
+        });
+      }
+
+      function openLetterModal() {
+        hideDownloadModal();
+        letterModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        fireConfetti();
+      }
+
+      function hideLetterModal() {
+        letterModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      function openDownloadModal() {
+        downloadModal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function hideDownloadModal() {
+        downloadModal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+
+      async function copyLink() {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(APK_URL);
+            showToast('下载链接已复制，发微信给妈就行');
+            return;
+          }
+          throw new Error('no clipboard');
+        } catch (err) {
+          const ta = document.createElement('textarea');
+          ta.value = APK_URL;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand('copy');
+            showToast('下载链接已复制，发微信给妈就行');
+          } catch (e) {
+            showToast('长按页面地址栏复制：' + APK_URL);
+          }
+          document.body.removeChild(ta);
+        }
+      }
+
+      // 手机样机交互
+      phoneOpenBtn.addEventListener('click', () => {
+        phoneEnvelopeState.classList.add('hidden');
+        phoneLetterState.classList.remove('hidden');
+        fireConfetti();
+      });
+
+      phoneBackBtn.addEventListener('click', () => {
+        phoneLetterState.classList.add('hidden');
+        phoneEnvelopeState.classList.remove('hidden');
+      });
+
+      phoneExpandBtn.addEventListener('click', openLetterModal);
+
+      // 下载交互
+      heroDownloadBtn.addEventListener('click', () => {
+        showToast('已开始下载《致妈妈的生日信》安装包');
+      });
+      directApkBtn.addEventListener('click', () => {
+        showToast('已开始下载《致妈妈的生日信》安装包');
+      });
+      closeDownloadModal.addEventListener('click', hideDownloadModal);
+      downloadModal.addEventListener('click', (e) => {
+        if (e.target === downloadModal) hideDownloadModal();
+      });
+      modalFallbackReadBtn.addEventListener('click', openLetterModal);
+      modalCopyBtn2.addEventListener('click', copyLink);
+      footerCopyBtn.addEventListener('click', copyLink);
+
+      // 全屏在线阅读交互
+      navReadBtn.addEventListener('click', openLetterModal);
+      heroReadBtn.addEventListener('click', openLetterModal);
+      closeLetterModal.addEventListener('click', hideLetterModal);
+
+      modalFontBtn.addEventListener('click', () => {
+        isLargeText = !isLargeText;
+        modalLetterPaper.classList.toggle('large-text', isLargeText);
+        modalFontBtn.textContent = isLargeText ? '标准字号' : '大字阅读';
+      });
+
+      modalThemeBtn.addEventListener('click', () => {
+        isSageTheme = !isSageTheme;
+        modalLetterPaper.classList.toggle('theme-sage', isSageTheme);
+        modalThemeBtn.textContent = isSageTheme ? '暖阳信纸' : '素雅绿笺';
+      });
+
+      modalCelebrateBtn.addEventListener('click', () => {
+        fireConfetti();
+        showToast('祝妈妈生日快乐，天天开心！');
+      });
+
+      footerCelebrateBtn.addEventListener('click', () => {
+        fireConfetti();
+        showToast('祝妈妈身体健康，万事如意！');
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!letterModal.classList.contains('hidden')) hideLetterModal();
+        else if (!downloadModal.classList.contains('hidden')) hideDownloadModal();
+      });
+
+      modalCopyBtn.addEventListener('click', async () => {
+        const plainText = [
+          '亲爱的妈妈：',
+          '',
+          '　　先补祝你一个生日快乐！',
+          '　　虽然生日已经过去几天了，但是答应给你的信可不能忘，现在给你补上。',
+          '　　平时我整天待在学校，早上早早出门，晚上又十一二点才回来，回来有时还有作业，总是找不到机会跟你深聊。其实我一直知道你很辛苦，每天晚上都会在餐桌旁等我——我曾问过其他的同学，回家还吃饭吗，得到的回答几乎都是：不吃。每天晚上，你都会给我带几个烧饼回来，自己累了一天回来还要给我弄饭，而我却从未说过一声谢谢。有的时候我学完习回来、压力大的时候，可能会有点急，不小心向你发脾气，或者敷衍你几句，事后其实挺后悔的，感谢你一直包容我。',
+          '　　其实我现在已经不小了，你也别太为我的学习和作息焦虑了。新的一岁，希望你别总是围着我或家里转，多留点时间做自己喜欢的事，多买一些自己喜欢的东西，每天都要开开心心哒〜',
+          '',
+          '　　祝',
+          '身体健康，万事如意，天天开心！',
+          '',
+          '　　　　　　　　　　你的儿子',
+          '　　　　　　　　　　2026年12月4日'
+        ].join('\n');
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(plainText);
+            showToast('信件全文已复制');
+            return;
+          }
+        } catch (err) {
+          // fallback
+        }
+
+        const ta = document.createElement('textarea');
+        ta.value = plainText;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('信件全文已复制');
+        } catch (e) {
+          showToast('请长按或手动选择文字复制');
+        }
+        document.body.removeChild(ta);
+      });
+    })();
+  </script>
+</body>
+</html>
