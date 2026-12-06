@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="ink">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>马列毛主义研习社 · 站点导览 — 寒彻歌未竟</title>
+<meta name="theme-color" content="#0d0f12">
+<meta name="description" content="马列毛主义研习社（marxism.forum）站点介绍与栏目导览：理论文库、马列毛主义经典、革命思想历程、国际共产主义运动与革命之声。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c84632'/%3E%3Cpolygon points='32,12 37.5,26.5 53,26.5 40.5,35.5 45,50 32,41 19,50 23.5,35.5 11,26.5 26.5,26.5' fill='%23faf8f1'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#0d0f12; --bg2:#14171c; --bg3:#1b1f26;
+  --glass:rgba(22,26,33,.66); --glass-strong:rgba(28,33,42,.82);
+  --glass-hi:rgba(255,255,255,.11); --glass-edge:rgba(255,255,255,.15);
+  --fg:#eee8da; --mute:#9298a2; --dim:#626873;
+  --line:rgba(238,232,218,.13); --line2:rgba(238,232,218,.07);
+  --red:#e65740; --red-ink:#c43f2a; --gold:#e4be73; --jade:#6fd4be;
+  --glow-a:rgba(204,0,0,.28); --glow-b:rgba(228,190,115,.14);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --gut:clamp(20px,5vw,72px); --max:1260px; --hd:62px;
+}
+[data-theme="paper"]{
+  --bg:#f4f1ea; --bg2:#ebe6da; --bg3:#e2dcd0;
+  --glass:rgba(255,253,249,.78); --glass-strong:rgba(255,255,255,.92);
+  --glass-hi:rgba(255,255,255,.8); --glass-edge:rgba(168,0,0,.16);
+  --fg:#241918; --mute:#635250; --dim:#8f7e7b;
+  --line:rgba(168,0,0,.15); --line2:rgba(168,0,0,.08);
+  --red:#c41e1e; --red-ink:#990000; --gold:#9c742e; --jade:#3f7d6a;
+  --glow-a:rgba(204,0,0,.11); --glow-b:rgba(212,163,89,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .35s,color .35s}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.shell{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut);position:relative;z-index:2}
+.mono{font:11.5px/1.6 var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+
+/* 氛围弥散光晕 */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.ambient i{position:absolute;border-radius:50%;filter:blur(86px);will-change:transform}
+.ambient .g1{width:min(54vw,680px);aspect-ratio:1;right:-6%;top:-10%;background:radial-gradient(circle,var(--glow-a),transparent 70%)}
+.ambient .g2{width:min(44vw,540px);aspect-ratio:1;left:-8%;bottom:6%;background:radial-gradient(circle,var(--glow-b),transparent 70%)}
+
+/* 毛玻璃卡片 */
+.gl-card{position:relative;background:var(--glass);border:1px solid var(--glass-edge);
+  backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:inset 0 1px 0 var(--glass-hi),0 18px 42px -24px rgba(0,0,0,.45);
+  transition:border-color .28s,transform .28s,background .28s}
+
+/* 顶栏 */
+.hd{position:sticky;top:0;z-index:50;height:var(--hd);display:flex;align-items:center;gap:16px;
+  padding-inline:var(--gut);background:color-mix(in srgb,var(--bg) 82%,transparent);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line2)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:.1em;text-decoration:none}
+.brand i{width:28px;height:28px;border-radius:7px;background:linear-gradient(145deg,var(--red),var(--red-ink));color:#faf8f1;display:grid;place-items:center;font-style:normal;font-size:14px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13.5px}
+.nav a{text-decoration:none;color:var(--mute);padding:5px 0;white-space:nowrap;transition:color .2s}
+.nav a:hover{color:var(--fg)}
+.tg{border:1px solid var(--glass-edge);background:var(--glass);color:var(--mute);font:12px var(--mono);letter-spacing:.08em;padding:5px 12px;border-radius:99px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.tg:hover{color:var(--fg);border-color:var(--fg)}
+
+/* Hero */
+.hero{padding-block:clamp(46px,8vh,96px) clamp(34px,5.5vh,68px);display:grid;grid-template-columns:1fr;gap:32px;align-items:center}
+@media(min-width:920px){.hero{grid-template-columns:1.15fr .85fr;gap:var(--gut)}}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:5px 13px;border-radius:99px;border:1px solid var(--glass-edge);background:var(--glass)}
+.eyebrow .star{color:var(--red);font-size:14px;line-height:1}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,5.6vw,78px);line-height:1.14;letter-spacing:.02em;margin:18px 0 0}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero-sub{margin:18px 0 0;color:var(--mute);font-size:clamp(15px,1.35vw,17.5px);max-width:36em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vw,34px)}
+.cta{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;background:linear-gradient(145deg,var(--red),var(--red-ink));color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;border-radius:99px;box-shadow:0 10px 26px -10px rgba(204,0,0,.6),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .2s,filter .2s}
+.cta:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.cta.ghost{background:var(--glass);color:var(--fg);border:1px solid var(--glass-edge);box-shadow:none;cursor:pointer}
+.cta.ghost:hover{border-color:var(--fg);background:var(--glass-strong)}
+
+/* 右侧站点预览卡片 */
+.preview-card{border-radius:20px;padding:26px 24px;position:relative;overflow:hidden}
+.preview-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line2);margin-bottom:18px}
+.preview-dots{display:flex;gap:6px}
+.preview-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.preview-dots i:first-child{background:var(--red)}
+.preview-url{font:11.5px var(--mono);color:var(--mute);letter-spacing:.06em}
+.preview-star{width:64px;height:64px;margin:6px auto 14px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,rgba(204,0,0,.18),rgba(204,0,0,.06));border:1px solid rgba(204,0,0,.35)}
+.preview-title{text-align:center;font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:.08em}
+.preview-motto{text-align:center;font:12px var(--mono);color:var(--red);margin-top:6px;letter-spacing:.14em}
+.preview-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:18px}
+.preview-pills span{font-size:12px;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);color:var(--mute)}
+
+/* 分区标题 */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding-top:clamp(44px,7vh,84px);margin-bottom:clamp(22px,3vw,36px)}
+.sh h2{font-family:var(--serif);font-weight:900;font-size:clamp(24px,3.6vw,44px);line-height:1.2;margin:0}
+
+/* 栏目网格 */
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{padding:22px 24px;border-radius:16px;display:flex;flex-direction:column;gap:10px}
+.card:hover{border-color:var(--red);transform:translateY(-3px);background:var(--glass-strong)}
+.card-no{font:700 12px var(--mono);color:var(--red);letter-spacing:.14em}
+.card h3{font-family:var(--serif);font-weight:900;font-size:21px;margin:0}
+.card p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.7}
+
+/* 亮点面板 */
+.feature{border-radius:18px;padding:clamp(22px,3.4vw,40px);display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+@media(min-width:860px){.feature{grid-template-columns:1.1fr .9fr}}
+.feature blockquote{margin:0;font-family:var(--serif);font-size:clamp(20px,2.5vw,30px);line-height:1.55;border-left:3px solid var(--red);padding-left:18px}
+.feature cite{display:block;margin-top:8px;font:13px var(--mono);color:var(--mute);font-style:normal}
+.feature-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.feature-list li{display:flex;gap:12px;align-items:baseline;color:var(--mute);font-size:15px}
+.feature-list i{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font:11px var(--mono);font-style:normal}
+
+/* 页脚 */
+.ft{margin-top:clamp(54px,8vh,96px);padding-block:32px 48px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--mute)}
+.ft a{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+.ft a:hover{color:var(--red);border-color:var(--red)}
+
+/* Toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);z-index:75;background:var(--fg);color:var(--bg);padding:10px 22px;border-radius:99px;font-size:13.5px;box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .28s,transform .28s}
+.toast.show{opacity:1;transform:translateX(-50%)}
+
+/* 手表秒开性能降级 */
+@media(max-width:480px){
+  .ambient{display:none!important}
+  .gl-card,.hd,.tg,.cta.ghost,.eyebrow{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:var(--bg2)!important;box-shadow:none!important}
+}
+@media(max-width:380px){
+  :root{--gut:14px;--hd:46px}
+  body{font-size:13px;line-height:1.65}
+  .brand{font-size:13px}.brand i{width:22px;height:22px;font-size:12px}
+  .hero{padding-block:22px 26px}.hero h1{font-size:24px}.hero-sub{font-size:12.5px}
+  .cta{padding:9px 16px;font-size:12.5px;width:100%;justify-content:center}
+  .preview-card{padding:16px}.preview-title{font-size:18px}
+  .sh{padding-top:28px}.sh h2{font-size:20px}
+  .card{padding:16px}.card h3{font-size:17px}.card p{font-size:12.5px}
+  .feature{padding:16px}.feature blockquote{font-size:16px}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+
+<header class="hd">
+  <a class="brand" href="index.html"><i>寒</i>寒彻歌未竟</a>
+  <nav class="nav">
+    <a href="index.html#work">← 返回主页</a>
+    <button class="tg" id="tg" aria-label="切换墨与纸主题">墨 / 纸</button>
+  </nav>
+</header>
+
+<main class="shell">
+  <section class="hero">
+    <div>
+      <div class="eyebrow mono"><span class="star">★</span><span>站点导览 · MARXISM.FORUM</span></div>
+      <h1>马列毛主义<em>研习社</em></h1>
+      <p class="hero-sub">一个面向理论学习与文献检索的公益专题网站。以白底赤红与五角星为主视觉，汇聚经典著作、思想史脉络、国际共运档案与革命歌曲音频。</p>
+      <div class="acts">
+        <a class="cta" href="https://marxism.forum/" target="_blank" rel="noopener noreferrer">访问 marxism.forum ↗</a>
+        <button type="button" class="cta ghost" id="cpUrl">复制网址</button>
+      </div>
+    </div>
+
+    <div class="preview-card gl-card" aria-hidden="true">
+      <div class="preview-top">
+        <div class="preview-dots"><i></i><i></i><i></i></div>
+        <span class="preview-url">https://marxism.forum/</span>
+      </div>
+      <div class="preview-star">
+        <svg width="34" height="34" viewBox="-50 -50 100 100">
+          <polygon points="0,-47 11,-14.5 45,-14.5 17.8,6 28.5,38.5 0,18.5 -28.5,38.5 -17.8,6 -45,-14.5 -11,-14.5" fill="#e65740"/>
+        </svg>
+      </div>
+      <div class="preview-title">马列毛主义研习社</div>
+      <div class="preview-motto">继续革命 · REVOLUTION FOREVER</div>
+      <div class="preview-pills">
+        <span>理论文库</span>
+        <span>经典著作</span>
+        <span>思想历程</span>
+        <span>共运档案</span>
+        <span>革命之声</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>站内核心栏目</h2>
+      <span class="mono">6 SECTIONS · SITE INDEX</span>
+    </div>
+    <div class="grid">
+      <article class="card gl-card">
+        <span class="card-no">01 · LIBRARY</span>
+        <h3>理论文库</h3>
+        <p>顶栏直达的双文库入口，分为「经典文库」与「其他文库」，便于按专题系统查阅原始文献与学习资料。</p>
+      </article>
+      <article class="card gl-card">
+        <span class="card-no">02 · CLASSICS</span>
+        <h3>马列毛主义经典</h3>
+        <p>收录马克思主义、列宁主义与毛泽东思想核心原著篇目，围绕基本原理与方法论展开梳理解读。</p>
+      </article>
+      <article class="card gl-card">
+        <span class="card-no">03 · HISTORY</span>
+        <h3>革命思想历程</h3>
+        <p>沿历史发展脉络呈现理论在实践中的演进、论战与飞跃，帮助建立清晰的时代坐标。</p>
+      </article>
+      <article class="card gl-card">
+        <span class="card-no">04 · MOVEMENT</span>
+        <h3>国际共产主义运动</h3>
+        <p>整理国际共运重要历史节点、文献档案与经验总结，配套侧边档案索引面板快速跳转。</p>
+      </article>
+      <article class="card gl-card">
+        <span class="card-no">05 · OUTLINE</span>
+        <h3>马列毛主义纲要</h3>
+        <p>提炼哲学、政治经济学与科学社会主义核心框架，适合作为入门导读与复习提纲。</p>
+      </article>
+      <article class="card gl-card">
+        <span class="card-no">06 · AUDIO</span>
+        <h3>革命之声</h3>
+        <p>内置多版本《国际歌》音频轮播播放器与完整中法文歌词对照，支持弹窗切换聆听。</p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh">
+      <h2>设计与体验特点</h2>
+      <span class="mono">DESIGN &amp; STRUCTURE</span>
+    </div>
+    <div class="feature gl-card">
+      <div>
+        <blockquote>「全世界无产者，联合起来！」</blockquote>
+        <cite>—— 站点标语 · 继续革命 Revolution forever</cite>
+      </div>
+      <ul class="feature-list">
+        <li><i>1</i><span><strong>红白纪念碑视觉</strong>：主站采用高对比赤红（#CC0000）与素白底色，搭配《燎原》书法矢量图与五角星动效。</span></li>
+        <li><i>2</i><span><strong>九宫格档案索引</strong>：右上角九点圆钮可展开全局目录抽屉，一键直达各大板块与支持弹窗。</span></li>
+        <li><i>3</i><span><strong>纯静态轻量访问</strong>：无繁琐注册门槛，打开即读、即听、即查，手机与桌面端均可流畅浏览。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <span>收录于 · <a href="index.html">寒彻歌未竟</a></span>
+    <a href="https://marxism.forum/" target="_blank" rel="noopener noreferrer">前往马列毛主义研习社 ↗</a>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const tg = document.getElementById('tg');
+  const saved = localStorage.getItem('theme');
+  if (saved) {
+    root.dataset.theme = saved;
+    document.querySelector('meta[name=theme-color]').content = saved === 'paper' ? '#f4f1ea' : '#0d0f12';
+  }
+  tg.onclick = () => {
+    const n = root.dataset.theme === 'paper' ? 'ink' : 'paper';
+    root.dataset.theme = n;
+    localStorage.setItem('theme', n);
+    document.querySelector('meta[name=theme-color]').content = n === 'paper' ? '#f4f1ea' : '#0d0f12';
+    say(n === 'paper' ? '已切换至 · 宣纸模式' : '已切换至 · 松烟墨模式');
+  };
+
+  const toast = document.getElementById('toast');
+  let tt = null;
+  function say(m) {
+    toast.textContent = m;
+    toast.classList.add('show');
+    clearTimeout(tt);
+    tt = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  document.getElementById('cpUrl').addEventListener('click', async () => {
+    const url = 'https://marxism.forum/';
+    try {
+      await navigator.clipboard.writeText(url);
+      say('网址已复制：https://marxism.forum/');
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); say('网址已复制：https://marxism.forum/'); }
+      catch { say('复制失败，请手动复制'); }
+      ta.remove();
+    }
+  });
+})();
+</script>
+</body>
+</html>
