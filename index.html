@@ -657,11 +657,8 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     <a href="#share" data-s="share">文件分享</a>
     <a href="#contact" data-s="contact">联系</a>
     <a class="hide-m" href="https://github.com/114514hi-joy" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    <div class="sw-grp" role="group" aria-label="明暗与风格切换">
-      <button class="tg" id="tg" aria-label="切换墨与纸明暗">墨 / 纸</button>
+    <div class="sw-grp" role="group" aria-label="网页设置">
       <button class="tg" id="cfgBtn" type="button" aria-label="网页设置">⚙ 设置</button>
-      <a class="tg st" id="classicBtn" href="classic.html" title="切换到 GitHub 经典暗墨版">旧版</a>
-      <a class="tg st" id="dshBtn" href="legacy.html" title="切换到 GitHub 纸纹宣言版">dsh版</a>
     </div>
   </nav>
 </header>
@@ -963,6 +960,13 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       <div class="cfg-lbl"><strong>友情链接</strong><span>马列毛主义研习社与主页</span></div>
       <input type="checkbox" class="cfg-chk" id="cfgFrOn" checked>
     </div>
+    <div class="cfg-row">
+      <div class="cfg-lbl"><strong>页面版本</strong><span>切换旧版或纸纹前端</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn" id="classicBtn" href="classic.html" style="padding:6px 12px;font-size:12px">经典旧版 ↗</a>
+        <a class="btn" id="dshBtn" href="legacy.html" style="padding:6px 12px;font-size:12px">纸纹 dsh 版 ↗</a>
+      </div>
+    </div>
     <div class="cfg-row" style="border-top:1px solid var(--line);padding-top:14px">
       <span class="mono" style="font-size:11px;color:var(--mute)">所有设置自动记住在本地浏览器</span>
       <button type="button" class="btn" id="cfgReset" style="padding:6px 12px;font-size:12px">恢复默认</button>
@@ -1124,18 +1128,12 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   addEventListener('scroll', setActive, {passive:true});
 
   /* 墨 / 纸主题切换 */
-  const tg = document.getElementById('tg'), root = document.documentElement;
+  const root = document.documentElement;
   const saved = localStorage.getItem('theme');
   if (saved) {
     root.dataset.theme = saved;
     document.querySelector('meta[name=theme-color]').content = saved==='paper' ? '#f2efe7' : '#0d0f12';
   }
-  tg.onclick = () => {
-    const n = root.dataset.theme==='paper' ? 'ink' : 'paper';
-    root.dataset.theme = n; localStorage.setItem('theme', n);
-    document.querySelector('meta[name=theme-color]').content = n==='paper' ? '#f2efe7' : '#0d0f12';
-    say(n==='paper' ? '已切换至 · 宣纸模式' : '已切换至 · 松烟墨模式');
-  };
 
   /* 毛泽东诗词选轮播 */
   const quotes = [
@@ -1214,6 +1212,8 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   function bindWarpLink(el, subLabel) {
     if (!el || !warp) return;
     el.addEventListener('click', e => {
+      const modal = document.getElementById('site-settings');
+      if (modal) modal.classList.remove('open');
       if (innerWidth <= 480 || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
       e.preventDefault();
       const target = el.getAttribute('href') + (location.hash || '');
