@@ -1466,7 +1466,53 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
 
   /* ===== 3. 可拖拽网页宠物（DeepSeek娘 / 猫娘 / 自定义） ===== */
   const petEl = document.getElementById('web-pet'), petBody = document.getElementById('petBody'), petBubble = document.getElementById('petBubble');
-  const petLines = ['今天也要折腾点有意思的小玩意~','在网页右上角「⚙ 设置」可以自由调节样式哦','拖着我走也行，我就趴在这儿歇会','手表上的「空气枪」和「滚动的天空」都在文件分享里！','歌未竟，东方白。'];
+  const petCommonLines = [
+    '今天也要折腾点有意思的小玩意~',
+    '在右上角「⚙ 设置」里可以换壁纸、换宠物，甚至自己上传图片哦',
+    '拖着我走也行，我就趴在这儿歇会~',
+    '手表上的「空气枪」和「滚动的天空」都在文件分享里！',
+    '歌未竟，东方白。',
+    '左下角那个小胶囊能放八音盒旋律，点一下试试？',
+    '刚才「访客统计」又多了一位来串门的小伙伴呢~',
+    '别点太快啦，再点就要晕过去咯 (＠_＠;)',
+    '其实「设置」里还能切回经典暗墨版和纸纹版哦',
+    '把喜欢的壁纸传上来，这里就是你的小窝啦'
+  ];
+  const petRoleLines = {
+    deepseek: [
+      '唔…思维链正在加载中…（其实是在偷偷摸鱼）',
+      '今天有好好吃白米饭吗？小蓝鲸也想干饭！',
+      '谁叫我大肥鱼！人家明明是优雅的蓝鲸女仆啦！',
+      '服务器忙什么的…才没有在偷懒，只是想多歇两秒~',
+      '需要我帮你深度思考一下吗？虽然现在只想晒太阳',
+      '甩甩大鲸尾，把今天的 bug 都拍飞！',
+      'DeepSeek 娘今天也在努力营业中 🐳',
+      '要是无聊的话，陪我聊聊天或者拖我去逛逛页面吧~'
+    ],
+    neko: [
+      '喵呜~ 是来找猫娘摸摸头的吗？',
+      '才不是因为喜欢才一直蹲在屏幕角落陪你的呢，哼~',
+      '今天的咖啡续上了吗？猫娘也要喝热乎乎的~',
+      '再戳耳朵就要炸毛了哦！',
+      '呼噜呼噜… 这个毛玻璃背景趴着真舒服~',
+      '写累了就休息一会，猫娘帮你看着屏幕！'
+    ],
+    custom: [
+      '换上了你选的新形象，看起来超精神！',
+      '点我一下就说句话，拖我一下就换个地儿待着~'
+    ]
+  };
+  function getPetLine(){
+    const h = new Date().getHours();
+    const timeLine = h < 5 ? '都凌晨了还在逛网页呀，注意早点休息哦~'
+      : h < 9 ? '早安！新的一天也要元气满满~'
+      : h >= 19 ? '夜深了，听首左下角的 Lo-Fi 放松一下吧~' : null;
+    const pool = [...(petRoleLines[cfg.petKind] || petRoleLines.deepseek), ...petCommonLines];
+    if (timeLine) pool.splice(2, 0, timeLine);
+    const line = pool[pIdx % pool.length];
+    pIdx++;
+    return line;
+  }
   let petBubbleTimer = null;
   function renderPetSvg(){
     if (!petBody) return;
@@ -1500,11 +1546,11 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       const r = petEl.getBoundingClientRect();
       localStorage.setItem('hcg_pet_pos', JSON.stringify({x:Math.round(r.left), y:Math.round(r.top)}));
     } else {
-      petBubble.textContent = petLines[pIdx % petLines.length]; pIdx++;
+      petBubble.textContent = getPetLine();
       petBubble.classList.add('show');
       petBody.classList.remove('happy'); void petBody.offsetWidth; petBody.classList.add('happy');
       clearTimeout(petBubbleTimer);
-      petBubbleTimer = setTimeout(() => petBubble.classList.remove('show'), 2800);
+      petBubbleTimer = setTimeout(() => petBubble.classList.remove('show'), 3400);
     }
   });
 
