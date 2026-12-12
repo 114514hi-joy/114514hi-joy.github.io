@@ -597,27 +597,77 @@ html[data-theme="paper"] .mm-compose textarea{background:rgba(255,255,255,.65)}
   border:2px solid rgba(255,255,255,.6);box-shadow:0 8px 22px rgba(0,0,0,.35);
 }
 
-/* ===== 每日访客统计 ===== */
+/* ===== 每日访客统计（科幻遥测 HUD） ===== */
+.vs-status-pill{display:inline-flex;align-items:center;gap:8px;padding:4px 11px;border-radius:99px;background:rgba(94,234,212,.08);border:1px solid rgba(94,234,212,.28);color:#5eead4;font:11px/1 var(--mono)}
+html[data-theme="paper"] .vs-status-pill{color:#0f766e;background:rgba(15,118,110,.08);border-color:rgba(15,118,110,.28)}
+.vs-pulse{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 10px #5eead4;animation:vsPulse 1.8s ease-in-out infinite}
+html[data-theme="paper"] .vs-pulse{background:#0f766e;box-shadow:0 0 8px rgba(15,118,110,.5)}
+@keyframes vsPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.72)}}
+@keyframes vsScan{0%{transform:translateY(-20px);opacity:0}18%{opacity:.55}82%{opacity:.55}100%{transform:translateY(175px);opacity:0}}
 .vs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
-.vs-card{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.vs-lbl{font:11px/1.2 var(--mono);color:var(--mute);letter-spacing:.04em}
-.vs-val{font:600 28px/1.15 var(--sans);color:var(--fg);margin-top:8px;font-variant-numeric:tabular-nums}
-.vs-sub{font:11px/1.3 var(--mono);color:var(--mute);margin-top:4px}
-.vs-chart{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
-.vs-chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
-.vs-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:126px;padding-top:20px}
+.vs-card{
+  position:relative;overflow:hidden;padding:16px 18px;border-radius:16px;
+  background:linear-gradient(155deg, rgba(124,184,255,.07), rgba(15,23,42,.35));
+  border:1px solid rgba(124,184,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 8px 24px rgba(0,0,0,.18);
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+html[data-theme="paper"] .vs-card{background:linear-gradient(155deg, rgba(124,184,255,.12), rgba(255,255,255,.65));border-color:rgba(59,130,246,.24)}
+.vs-card:hover{transform:translateY(-2px);border-color:rgba(94,234,212,.55);box-shadow:0 12px 28px rgba(14,165,233,.16)}
+.vs-card::before,.vs-card::after{
+  content:"";position:absolute;width:10px;height:10px;pointer-events:none;border-color:rgba(94,234,212,.55);border-style:solid;
+}
+.vs-card::before{top:7px;left:7px;border-width:1.5px 0 0 1.5px;border-radius:2px 0 0 0}
+.vs-card::after{bottom:7px;right:7px;border-width:0 1.5px 1.5px 0;border-radius:0 0 2px 0}
+.vs-hud-tag{font:10px/1.2 var(--mono);color:#7cb8ff;letter-spacing:.08em;opacity:.85}
+html[data-theme="paper"] .vs-hud-tag{color:#2563eb}
+.vs-lbl{font:12px/1.3 var(--sans);color:var(--mute);margin-top:4px}
+.vs-val{
+  font:700 30px/1.15 var(--mono);margin-top:8px;font-variant-numeric:tabular-nums;
+  background:linear-gradient(90deg,var(--fg),#7cb8ff);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 22px rgba(124,184,255,.18);
+}
+html[data-theme="paper"] .vs-val{background:linear-gradient(90deg,#0f172a,#1d4ed8);-webkit-background-clip:text;background-clip:text}
+.vs-sub{font:10px/1.3 var(--mono);color:var(--mute);margin-top:6px;display:flex;align-items:center;gap:6px}
+.vs-sub::before{content:"";display:inline-block;width:14px;height:2px;border-radius:2px;background:rgba(94,234,212,.65)}
+.vs-chart{
+  position:relative;overflow:hidden;padding:18px 20px 16px;border-radius:18px;
+  background:
+    linear-gradient(rgba(124,184,255,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,184,255,.05) 1px, transparent 1px),
+    linear-gradient(160deg, rgba(15,23,42,.42), rgba(124,184,255,.05));
+  background-size:24px 24px, 24px 24px, 100% 100%;
+  border:1px solid rgba(124,184,255,.24);
+}
+html[data-theme="paper"] .vs-chart{
+  background:
+    linear-gradient(rgba(59,130,246,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59,130,246,.07) 1px, transparent 1px),
+    rgba(255,255,255,.6);
+  background-size:24px 24px, 24px 24px, 100% 100%;
+}
+.vs-chart::after{
+  content:"";position:absolute;left:0;right:0;top:0;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(94,234,212,.75),transparent);
+  animation:vsScan 4.8s linear infinite;
+}
+.vs-chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.vs-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:132px;padding-top:20px;position:relative;z-index:1}
 .vs-bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
 .vs-bar-num{font:11px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
-.vs-bar-track{width:100%;max-width:38px;flex:1;display:flex;align-items:flex-end;justify-content:center}
+.vs-bar-track{width:100%;max-width:38px;flex:1;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px dashed rgba(124,184,255,.22)}
 .vs-bar-fill{
-  width:100%;min-height:4px;border-radius:8px 8px 4px 4px;
-  background:linear-gradient(180deg,rgba(124,184,255,.9),rgba(124,184,255,.32));
-  transition:height .6s cubic-bezier(.22,1,.36,1), filter .2s;
+  position:relative;width:100%;min-height:5px;border-radius:6px 6px 2px 2px;
+  background:linear-gradient(180deg,rgba(94,234,212,.92),rgba(59,130,246,.22));
+  box-shadow:0 0 14px rgba(94,234,212,.28);
+  transition:height .75s cubic-bezier(.22,1,.36,1), filter .2s;
 }
-.vs-bar-col.today .vs-bar-fill{background:linear-gradient(180deg,var(--red,#e65740),rgba(230,87,64,.35))}
-.vs-bar-col:hover .vs-bar-fill{filter:brightness(1.18)}
+.vs-bar-fill::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#e0f2fe;border-radius:6px 6px 0 0;opacity:.9}
+.vs-bar-col.today .vs-bar-fill{background:linear-gradient(180deg,var(--red,#e65740),rgba(230,87,64,.22));box-shadow:0 0 16px rgba(230,87,64,.38)}
+.vs-bar-col.today .vs-bar-fill::before{background:#fecaca}
+.vs-bar-col:hover .vs-bar-fill{filter:brightness(1.22)}
 .vs-bar-day{font:11px/1 var(--mono);color:var(--mute)}
-.vs-bar-col.today .vs-bar-day{color:var(--red,#e65740);font-weight:600}
+.vs-bar-col.today .vs-bar-day{color:var(--red,#e65740);font-weight:700}
 @media (max-width:720px){.vs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== 迷你音乐播放器 ===== */
@@ -887,33 +937,40 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   </section>
 
   <section class="shell" id="visits">
-    <div class="sh"><h2>访客统计</h2><div class="mono" id="vsStatus">Vercount · 实时统计</div></div>
+    <div class="sh">
+      <h2>访客遥测</h2>
+      <div class="vs-status-pill"><i class="vs-pulse"></i><span id="vsStatus">TELEMETRY // SYNCING</span></div>
+    </div>
     <div class="vs-grid">
       <div class="vs-card gl-card">
+        <div class="vs-hud-tag">DAY.00 // TODAY</div>
         <div class="vs-lbl">今日访问</div>
         <div class="vs-val" id="vsToday">—</div>
-        <div class="vs-sub" id="vsTodayDate">Today</div>
+        <div class="vs-sub" id="vsTodayDate">UTC+8</div>
       </div>
       <div class="vs-card gl-card">
+        <div class="vs-hud-tag">DAY.-1 // PREV</div>
         <div class="vs-lbl">昨日访问</div>
         <div class="vs-val" id="vsYest">—</div>
-        <div class="vs-sub">Yesterday</div>
+        <div class="vs-sub">24H WINDOW</div>
       </div>
       <div class="vs-card gl-card">
-        <div class="vs-lbl">全站累计 (PV)</div>
+        <div class="vs-hud-tag">TOTAL // PV</div>
+        <div class="vs-lbl">全站累计</div>
         <div class="vs-val" id="vsTotalPv">—</div>
-        <div class="vs-sub">Total Views</div>
+        <div class="vs-sub">CUMULATIVE</div>
       </div>
       <div class="vs-card gl-card">
-        <div class="vs-lbl">独立访客 (UV)</div>
+        <div class="vs-hud-tag">UNIQUE // UV</div>
+        <div class="vs-lbl">独立访客</div>
         <div class="vs-val" id="vsTotalUv">—</div>
-        <div class="vs-sub">Unique Visitors</div>
+        <div class="vs-sub">VERIFIED NODES</div>
       </div>
     </div>
     <div class="vs-chart gl-card">
       <div class="vs-chart-hd">
-        <strong style="font-size:13px;font-weight:600">近 7 日访问趋势</strong>
-        <span class="mono" style="font-size:11px;color:var(--mute)">按自然日统计（UTC+8）</span>
+        <strong style="font:600 13px var(--sans);letter-spacing:.03em">7-DAY FLUX MATRIX // 近 7 日访问趋势</strong>
+        <span class="mono" style="font-size:11px;color:var(--mute)">SYNC: VERCOUNT_V2 · TZ: UTC+08</span>
       </div>
       <div class="vs-bars" id="vsBars"></div>
     </div>
@@ -1633,10 +1690,20 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       ]);
       if (isNewSession) sessionStorage.setItem(hitKey, '1');
       const counts = [...pastDatas.map(x => Number(x.page_pv || 0)), Number(todayData.page_pv || 0)];
-      if (elToday) elToday.textContent = counts[6].toLocaleString();
-      if (elYest) elYest.textContent = counts[5].toLocaleString();
-      if (elPv) elPv.textContent = Number(siteData.site_pv || 0).toLocaleString();
-      if (elUv) elUv.textContent = Number(siteData.site_uv || 0).toLocaleString();
+      const countTo = (el, target) => {
+        if (!el) return;
+        const end = Math.max(0, Number(target || 0)), dur = 680, t0 = performance.now();
+        const step = now => {
+          const p = Math.min(1, (now - t0) / dur);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString();
+          if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      countTo(elToday, counts[6]);
+      countTo(elYest, counts[5]);
+      countTo(elPv, siteData.site_pv || 0);
+      countTo(elUv, siteData.site_uv || 0);
       const maxVal = Math.max(1, ...counts);
       elBars.innerHTML = days.map((d, i) => {
         const v = counts[i];
@@ -1648,9 +1715,9 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
           <div class="vs-bar-day">${i===6?'今日':label}</div>
         </div>`;
       }).join('');
-      if (elStatus) elStatus.textContent = 'Vercount · 实时在线统计';
+      if (elStatus) elStatus.textContent = 'TELEMETRY // ONLINE';
     } catch {
-      if (elStatus) elStatus.textContent = '统计服务离线 · 显示本地记录';
+      if (elStatus) elStatus.textContent = 'TELEMETRY // OFFLINE';
       elBars.innerHTML = '<div class="mono" style="grid-column:1/-1;text-align:center;color:var(--mute);font-size:12px">暂时无法连接统计接口，请稍后刷新</div>';
     }
   }
