@@ -1726,10 +1726,9 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       return (await r.json()).data || {};
     };
     try {
-      const [siteData, todayData, ...pastDatas] = await Promise.all([
-        fetchCnt(base, isNewSession),
-        fetchCnt(`${base}?day=${today}`, isNewSession),
-        ...days.slice(0, 6).map(d => fetchCnt(`${base}?day=${d}`, false).catch(() => ({page_pv:0})))
+      const [todayData, ...pastDatas] = await Promise.all([
+        fetchCnt(`${base}stats/${today}`, isNewSession),
+        ...days.slice(0, 6).map(d => fetchCnt(`${base}stats/${d}`, false).catch(() => ({page_pv:0})))
       ]);
       if (isNewSession) sessionStorage.setItem(hitKey, '1');
       const counts = [...pastDatas.map(x => Number(x.page_pv || 0)), Number(todayData.page_pv || 0)];
@@ -1745,63 +1744,68 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       };
       countTo(elToday, counts[6]);
       countTo(elYest, counts[5]);
-      countTo(elPv, siteData.site_pv || 0);
-      countTo(elUv, siteData.site_uv || 0);
-      const maxVal = Math.max(1, ...counts);
-      const W = 640, H = 178, padX = 40, padTop = 26, padBot = 30;
-      const chartH = H - padTop - padBot, stepX = (W - padX * 2) / 6;
-      const pts = counts.map((v, i) => ({
-        x: Math.round(padX + i * stepX),
-        y: Math.round(padTop + chartH - (v / maxVal) * (chartH - 12)),
-        v, d: days[i]
-      }));
-      let lineD = `M ${pts[0].x} ${pts[0].y}`;
-      for (let i = 0; i < pts.length - 1; i++) {
-        const cx = (pts[i].x + pts[i+1].x) / 2;
-        lineD += ` C ${cx} ${pts[i].y}, ${cx} ${pts[i+1].y}, ${pts[i+1].x} ${pts[i+1].y}`;
-      }
-      const areaD = `${lineD} L ${pts[6].x} ${H - padBot} L ${pts[0].x} ${H - padBot} Z`;
-      const guides = pts.map(p => `<line class="vs-line-guide" x1="${p.x}" y1="${padTop}" x2="${p.x}" y2="${H - padBot}"/>`).join('');
-      const hLines = [0, 0.5, 1].map(r => {
-        const y = Math.round(padTop + chartH * r);
-        return `<line class="vs-line-guide" x1="${padX - 10}" y1="${y}" x2="${W - padX + 10}" y2="${y}"/>`;
-      }).join('');
-      const dots = pts.map((p, i) => {
-        const isToday = i === 6;
-        const lbl = isToday ? '今日' : p.d.slice(5);
-        return `
-          ${isToday ? `<circle class="vs-dot-ping" cx="${p.x}" cy="${p.y}" r="5"/>` : ''}
-          <circle class="vs-dot-core${isToday ? ' today' : ''}" cx="${p.x}" cy="${p.y}" r="${isToday ? 5 : 4}"/>
-          <text class="vs-axis-val" x="${p.x}" y="${p.y - 11}" text-anchor="middle">${p.v}</text>
-          <text class="vs-axis-lbl${isToday ? ' today' : ''}" x="${p.x}" y="${H - 8}" text-anchor="middle">${lbl}</text>
-          <circle class="vs-hit" cx="${p.x}" cy="${p.y}" r="18" data-d="${p.d}" data-v="${p.v}"/>
-        `;
-      }).join('');
-      elBars.innerHTML = `<div class="vs-hover-tip" id="vsTip"></div>
-        <svg class="vs-line-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="vsAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#5eead4" stop-opacity=".35"/>
-              <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          ${hLines}${guides}
-          <path d="${areaD}" fill="url(#vsAreaGrad)"/>
-          <path id="vsMainCurve" class="vs-line-path" d="${lineD}" stroke-dasharray="1400" stroke-dashoffset="1400"/>
-          <circle r="3.5" fill="#e0f2fe" filter="drop-shadow(0 0 6px #5eead4)">
-            <animateMotion dur="3.6s" repeatCount="indefinite" path="${lineD}"/>
-          </circle>
-          ${dots}
-        </svg>`;
-      const tip = document.getElementById('vsTip');
-      elBars.querySelectorAll('.vs-hit').forEach(hit => {
-        hit.addEventListener('mouseenter', () => {
-          if (!tip) return;
-          tip.textContent = `${hit.dataset.d} // ${hit.dataset.v} VISITS`;
-          tip.classList.add('show');
+      countTo(elPv, todayData.site_pv || counts[6]);
+      countTo(elUv, Math.max(Number(todayData.site_uv || 0), counts[6] > 0 ? 1 : 0));
+      const drawChart = () => {
+        const maxVal = Math.max(1, ...counts);
+        const W = Math.max(320, elBars.clientWidth || 860), H = 178, padX = 36, padTop = 26, padBot = 30;
+        const chartH = H - padTop - padBot, stepX = (W - padX * 2) / 6;
+        const pts = counts.map((v, i) => ({
+          x: Math.round(padX + i * stepX),
+          y: Math.round(padTop + chartH - (v / maxVal) * (chartH - 12)),
+          v, d: days[i]
+        }));
+        let lineD = `M ${pts[0].x} ${pts[0].y}`;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const cx = (pts[i].x + pts[i+1].x) / 2;
+          lineD += ` C ${cx} ${pts[i].y}, ${cx} ${pts[i+1].y}, ${pts[i+1].x} ${pts[i+1].y}`;
+        }
+        const areaD = `${lineD} L ${pts[6].x} ${H - padBot} L ${pts[0].x} ${H - padBot} Z`;
+        const guides = pts.map(p => `<line class="vs-line-guide" x1="${p.x}" y1="${padTop}" x2="${p.x}" y2="${H - padBot}"/>`).join('');
+        const hLines = [0, 0.5, 1].map(r => {
+          const y = Math.round(padTop + chartH * r);
+          return `<line class="vs-line-guide" x1="${padX - 10}" y1="${y}" x2="${W - padX + 10}" y2="${y}"/>`;
+        }).join('');
+        const dots = pts.map((p, i) => {
+          const isToday = i === 6;
+          const lbl = isToday ? '今日' : p.d.slice(5);
+          return `
+            ${isToday ? `<circle class="vs-dot-ping" cx="${p.x}" cy="${p.y}" r="5"/>` : ''}
+            <circle class="vs-dot-core${isToday ? ' today' : ''}" cx="${p.x}" cy="${p.y}" r="${isToday ? 5 : 4}"/>
+            <text class="vs-axis-val" x="${p.x}" y="${p.y - 11}" text-anchor="middle">${p.v}</text>
+            <text class="vs-axis-lbl${isToday ? ' today' : ''}" x="${p.x}" y="${H - 8}" text-anchor="middle">${lbl}</text>
+            <circle class="vs-hit" cx="${p.x}" cy="${p.y}" r="18" data-d="${p.d}" data-v="${p.v}"/>
+          `;
+        }).join('');
+        elBars.innerHTML = `<div class="vs-hover-tip" id="vsTip"></div>
+          <svg class="vs-line-svg" viewBox="0 0 ${W} ${H}">
+            <defs>
+              <linearGradient id="vsAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity=".35"/>
+                <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            ${hLines}${guides}
+            <path d="${areaD}" fill="url(#vsAreaGrad)"/>
+            <path id="vsMainCurve" class="vs-line-path" d="${lineD}" stroke-dasharray="2200" stroke-dashoffset="2200"/>
+            <circle r="3.5" fill="#e0f2fe" filter="drop-shadow(0 0 6px #5eead4)">
+              <animateMotion dur="3.6s" repeatCount="indefinite" path="${lineD}"/>
+            </circle>
+            ${dots}
+          </svg>`;
+        const tip = document.getElementById('vsTip');
+        elBars.querySelectorAll('.vs-hit').forEach(hit => {
+          hit.addEventListener('mouseenter', () => {
+            if (!tip) return;
+            tip.textContent = `${hit.dataset.d} // ${hit.dataset.v} VISITS`;
+            tip.classList.add('show');
+          });
+          hit.addEventListener('mouseleave', () => { if (tip) tip.classList.remove('show'); });
         });
-        hit.addEventListener('mouseleave', () => { if (tip) tip.classList.remove('show'); });
-      });
+      };
+      drawChart();
+      let rszT = null;
+      addEventListener('resize', () => { clearTimeout(rszT); rszT = setTimeout(drawChart, 180); });
       if (elStatus) elStatus.textContent = 'TELEMETRY // ONLINE';
     } catch {
       if (elStatus) elStatus.textContent = 'TELEMETRY // OFFLINE';
