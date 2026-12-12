@@ -614,10 +614,10 @@ html[data-theme="paper"] .mm-compose textarea{background:rgba(255,255,255,.65)}
   background:linear-gradient(180deg,rgba(124,184,255,.9),rgba(124,184,255,.32));
   transition:height .6s cubic-bezier(.22,1,.36,1), filter .2s;
 }
-.vs-bar-col.today .vs-bar-fill{background:linear-gradient(180deg,var(--accent),rgba(230,87,64,.35))}
+.vs-bar-col.today .vs-bar-fill{background:linear-gradient(180deg,var(--red,#e65740),rgba(230,87,64,.35))}
 .vs-bar-col:hover .vs-bar-fill{filter:brightness(1.18)}
 .vs-bar-day{font:11px/1 var(--mono);color:var(--mute)}
-.vs-bar-col.today .vs-bar-day{color:var(--accent);font-weight:600}
+.vs-bar-col.today .vs-bar-day{color:var(--red,#e65740);font-weight:600}
 @media (max-width:720px){.vs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== 迷你音乐播放器 ===== */
@@ -690,6 +690,7 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   <nav class="nav">
     <a href="#work" data-s="work">作品</a>
     <a href="#moments" data-s="moments">动态</a>
+    <a href="#visits" data-s="visits">访客</a>
     <a href="#friends" data-s="friends">友链</a>
     <a href="mom.html">给妈妈的信</a>
     <a href="#marxism" data-s="marxism">研习社</a>
@@ -886,8 +887,8 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   </section>
 
   <section class="shell" id="visits">
-    <div class="sh rv"><h2>访客统计</h2><div class="mono" id="vsStatus">Vercount · 实时统计</div></div>
-    <div class="vs-grid rv">
+    <div class="sh"><h2>访客统计</h2><div class="mono" id="vsStatus">Vercount · 实时统计</div></div>
+    <div class="vs-grid">
       <div class="vs-card gl-card">
         <div class="vs-lbl">今日访问</div>
         <div class="vs-val" id="vsToday">—</div>
@@ -909,7 +910,7 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
         <div class="vs-sub">Unique Visitors</div>
       </div>
     </div>
-    <div class="vs-chart gl-card rv">
+    <div class="vs-chart gl-card">
       <div class="vs-chart-hd">
         <strong style="font-size:13px;font-weight:600">近 7 日访问趋势</strong>
         <span class="mono" style="font-size:11px;color:var(--mute)">按自然日统计（UTC+8）</span>
