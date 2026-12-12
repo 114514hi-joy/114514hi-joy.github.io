@@ -592,6 +592,33 @@ html[data-theme="paper"] .mm-compose textarea{background:rgba(255,255,255,.65)}
 .pet-eye{transform-box:fill-box;transform-origin:50% 50%;animation:petBlink 4.2s ease-in-out infinite}
 .pet-water-dot{animation:petBubbleRise 2.6s ease-out infinite}
 .pet-water-dot.d2{animation-delay:1.1s}
+.pet-avatar-img{
+  width:66px;height:66px;border-radius:50%;object-fit:cover;
+  border:2px solid rgba(255,255,255,.6);box-shadow:0 8px 22px rgba(0,0,0,.35);
+}
+
+/* ===== 每日访客统计 ===== */
+.vs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.vs-card{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.vs-lbl{font:11px/1.2 var(--mono);color:var(--mute);letter-spacing:.04em}
+.vs-val{font:600 28px/1.15 var(--sans);color:var(--fg);margin-top:8px;font-variant-numeric:tabular-nums}
+.vs-sub{font:11px/1.3 var(--mono);color:var(--mute);margin-top:4px}
+.vs-chart{padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.vs-chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap}
+.vs-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:126px;padding-top:20px}
+.vs-bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
+.vs-bar-num{font:11px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
+.vs-bar-track{width:100%;max-width:38px;flex:1;display:flex;align-items:flex-end;justify-content:center}
+.vs-bar-fill{
+  width:100%;min-height:4px;border-radius:8px 8px 4px 4px;
+  background:linear-gradient(180deg,rgba(124,184,255,.9),rgba(124,184,255,.32));
+  transition:height .6s cubic-bezier(.22,1,.36,1), filter .2s;
+}
+.vs-bar-col.today .vs-bar-fill{background:linear-gradient(180deg,var(--accent),rgba(230,87,64,.35))}
+.vs-bar-col:hover .vs-bar-fill{filter:brightness(1.18)}
+.vs-bar-day{font:11px/1 var(--mono);color:var(--mute)}
+.vs-bar-col.today .vs-bar-day{color:var(--accent);font-weight:600}
+@media (max-width:720px){.vs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== 迷你音乐播放器 ===== */
 #mini-music{
@@ -858,6 +885,39 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     <div class="mm-list" id="mmList"></div>
   </section>
 
+  <section class="shell" id="visits">
+    <div class="sh rv"><h2>访客统计</h2><div class="mono" id="vsStatus">Vercount · 实时统计</div></div>
+    <div class="vs-grid rv">
+      <div class="vs-card gl-card">
+        <div class="vs-lbl">今日访问</div>
+        <div class="vs-val" id="vsToday">—</div>
+        <div class="vs-sub" id="vsTodayDate">Today</div>
+      </div>
+      <div class="vs-card gl-card">
+        <div class="vs-lbl">昨日访问</div>
+        <div class="vs-val" id="vsYest">—</div>
+        <div class="vs-sub">Yesterday</div>
+      </div>
+      <div class="vs-card gl-card">
+        <div class="vs-lbl">全站累计 (PV)</div>
+        <div class="vs-val" id="vsTotalPv">—</div>
+        <div class="vs-sub">Total Views</div>
+      </div>
+      <div class="vs-card gl-card">
+        <div class="vs-lbl">独立访客 (UV)</div>
+        <div class="vs-val" id="vsTotalUv">—</div>
+        <div class="vs-sub">Unique Visitors</div>
+      </div>
+    </div>
+    <div class="vs-chart gl-card rv">
+      <div class="vs-chart-hd">
+        <strong style="font-size:13px;font-weight:600">近 7 日访问趋势</strong>
+        <span class="mono" style="font-size:11px;color:var(--mute)">按自然日统计（UTC+8）</span>
+      </div>
+      <div class="vs-bars" id="vsBars"></div>
+    </div>
+  </section>
+
   <section class="shell" id="friends">
     <div class="sh rv"><h2>友情链接</h2><div class="mono">Friends · 推荐站点</div></div>
     <div class="fr-grid">
@@ -952,12 +1012,22 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     </div>
     <div class="cfg-row">
       <div class="cfg-lbl"><strong>网页宠物挂件</strong><span>可拖拽互动小宠物</span></div>
-      <div style="display:flex;align-items:center;gap:8px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <div class="cfg-seg" id="cfgPetSeg">
           <button type="button" data-v="fish">大肥鱼</button>
           <button type="button" data-v="cat">小黑猫</button>
+          <button type="button" data-v="neko">猫娘</button>
+          <button type="button" data-v="custom">自定义</button>
         </div>
         <input type="checkbox" class="cfg-chk" id="cfgPetOn" checked>
+      </div>
+    </div>
+    <div class="cfg-row">
+      <div class="cfg-lbl"><strong>上传图片到网页</strong><span>自定义宠物头像或背景壁纸（本地存储）</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <label class="btn" style="padding:6px 12px;font-size:12px;cursor:pointer">上传宠物<input type="file" id="cfgPetUpload" accept="image/*" hidden></label>
+        <label class="btn" style="padding:6px 12px;font-size:12px;cursor:pointer">上传壁纸<input type="file" id="cfgBgUpload" accept="image/*" hidden></label>
+        <button type="button" class="btn" id="cfgBgClear" style="padding:6px 12px;font-size:12px">清壁纸</button>
       </div>
     </div>
     <div class="cfg-row">
@@ -967,6 +1037,10 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     <div class="cfg-row">
       <div class="cfg-lbl"><strong>动态与碎碎念</strong><span>折腾时间轴栏目</span></div>
       <input type="checkbox" class="cfg-chk" id="cfgMmOn" checked>
+    </div>
+    <div class="cfg-row">
+      <div class="cfg-lbl"><strong>每日访客统计</strong><span>显示今日与近 7 日访问趋势</span></div>
+      <input type="checkbox" class="cfg-chk" id="cfgVsOn" checked>
     </div>
     <div class="cfg-row">
       <div class="cfg-lbl"><strong>友情链接</strong><span>马列毛主义研习社与主页</span></div>
@@ -1262,7 +1336,7 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
 
   /* ===== 1. 网页设置中心（自由切换 XHBlogs 通透毛玻璃 / 原版、明暗、模糊度、宠物/音乐/栏目开关） ===== */
   const CFG_KEY = 'hcg_site_cfg_v1';
-  const defCfg = { style:'xh', theme:localStorage.getItem('theme')||'ink', blur:18, petOn:true, petKind:'fish', musOn:true, mmOn:true, frOn:true };
+  const defCfg = { style:'xh', theme:localStorage.getItem('theme')||'ink', blur:18, petOn:true, petKind:'fish', musOn:true, mmOn:true, vsOn:true, frOn:true };
   let cfg = Object.assign({}, defCfg, (() => { try { return JSON.parse(localStorage.getItem(CFG_KEY)||'{}'); } catch { return {}; } })());
 
   function applyCfg(){
@@ -1271,10 +1345,17 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     localStorage.setItem('theme', cfg.theme);
     root.style.setProperty('--glass-blur', cfg.blur + 'px');
     document.querySelector('meta[name=theme-color]').content = cfg.theme==='paper' ? '#f2efe7' : '#0d0f12';
+    const wall = document.querySelector('.xh-wall');
+    const customBg = localStorage.getItem('hcg_custom_bg');
+    if (wall) {
+      if (customBg) { wall.style.backgroundImage = `url(${customBg})`; wall.style.backgroundSize = 'cover'; wall.style.backgroundPosition = 'center'; }
+      else { wall.style.backgroundImage = ''; wall.style.backgroundSize = ''; wall.style.backgroundPosition = ''; }
+    }
     document.getElementById('web-pet').classList.toggle('hidden', !cfg.petOn);
     document.getElementById('mini-music').classList.toggle('hidden', !cfg.musOn);
-    const mmSec = document.getElementById('moments'), frSec = document.getElementById('friends');
+    const mmSec = document.getElementById('moments'), vsSec = document.getElementById('visits'), frSec = document.getElementById('friends');
     if (mmSec) mmSec.style.display = cfg.mmOn ? '' : 'none';
+    if (vsSec) vsSec.style.display = cfg.vsOn ? '' : 'none';
     if (frSec) frSec.style.display = cfg.frOn ? '' : 'none';
     renderPetSvg();
     document.querySelectorAll('#cfgStyleSeg button').forEach(b=>b.classList.toggle('on', b.dataset.v===cfg.style));
@@ -1284,8 +1365,26 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     document.getElementById('cfgPetOn').checked = cfg.petOn;
     document.getElementById('cfgMusOn').checked = cfg.musOn;
     document.getElementById('cfgMmOn').checked = cfg.mmOn;
+    document.getElementById('cfgVsOn').checked = cfg.vsOn;
     document.getElementById('cfgFrOn').checked = cfg.frOn;
     localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  }
+
+  function compressImg(file, maxDim, quality, cb){
+    const rd = new FileReader();
+    rd.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const s = Math.min(1, maxDim / Math.max(img.width, img.height));
+        const cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.round(img.width * s));
+        cv.height = Math.max(1, Math.round(img.height * s));
+        cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+        cb(cv.toDataURL('image/jpeg', quality));
+      };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
   }
 
   const cfgModal = document.getElementById('site-settings');
@@ -1294,13 +1393,35 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   cfgModal.onclick = e => { if (e.target === cfgModal) cfgModal.classList.remove('open'); };
   document.querySelectorAll('#cfgStyleSeg button').forEach(b => b.onclick = () => { cfg.style = b.dataset.v; applyCfg(); say(cfg.style==='xh'?'已切至 · 通透毛玻璃壁纸':'已切至 · 原版暗墨'); });
   document.querySelectorAll('#cfgThemeSeg button').forEach(b => b.onclick = () => { cfg.theme = b.dataset.v; applyCfg(); });
-  document.querySelectorAll('#cfgPetSeg button').forEach(b => b.onclick = () => { cfg.petKind = b.dataset.v; applyCfg(); say(cfg.petKind==='fish'?'大肥鱼已上线 🐟':'小黑猫已上线 🐱'); });
+  document.querySelectorAll('#cfgPetSeg button').forEach(b => b.onclick = () => {
+    cfg.petKind = b.dataset.v; applyCfg();
+    const msg = {fish:'大肥鱼已上线 🐟',cat:'小黑猫已上线 🐱',neko:'Gemini 猫娘已上线 ✨',custom:'已切至自定义宠物 🖼️'}[cfg.petKind] || '宠物已切换';
+    say(msg);
+  });
+  document.getElementById('cfgPetUpload').onchange = e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    compressImg(f, 200, 0.86, url => {
+      try { localStorage.setItem('hcg_custom_pet', url); cfg.petKind = 'custom'; cfg.petOn = true; applyCfg(); say('自定义宠物已上传到网页 ✓'); }
+      catch { say('图片过大，请换一张小一点的图片'); }
+    });
+    e.target.value = '';
+  };
+  document.getElementById('cfgBgUpload').onchange = e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    compressImg(f, 1440, 0.82, url => {
+      try { localStorage.setItem('hcg_custom_bg', url); cfg.style = 'xh'; applyCfg(); say('自定义壁纸已上传并启用 ✓'); }
+      catch { say('图片过大，请换一张小一点的图片'); }
+    });
+    e.target.value = '';
+  };
+  document.getElementById('cfgBgClear').onclick = () => { localStorage.removeItem('hcg_custom_bg'); applyCfg(); say('已清除自定义壁纸'); };
   document.getElementById('cfgBlur').oninput = e => { cfg.blur = Number(e.target.value); applyCfg(); };
   document.getElementById('cfgPetOn').onchange = e => { cfg.petOn = e.target.checked; applyCfg(); };
   document.getElementById('cfgMusOn').onchange = e => { cfg.musOn = e.target.checked; applyCfg(); };
   document.getElementById('cfgMmOn').onchange = e => { cfg.mmOn = e.target.checked; applyCfg(); };
+  document.getElementById('cfgVsOn').onchange = e => { cfg.vsOn = e.target.checked; applyCfg(); };
   document.getElementById('cfgFrOn').onchange = e => { cfg.frOn = e.target.checked; applyCfg(); };
-  document.getElementById('cfgReset').onclick = () => { cfg = Object.assign({}, defCfg); localStorage.removeItem('hcg_pet_pos'); document.getElementById('web-pet').style.cssText=''; applyCfg(); say('已恢复默认网页设置 ✓'); };
+  document.getElementById('cfgReset').onclick = () => { cfg = Object.assign({}, defCfg); localStorage.removeItem('hcg_pet_pos'); localStorage.removeItem('hcg_custom_bg'); localStorage.removeItem('hcg_custom_pet'); document.getElementById('web-pet').style.cssText=''; applyCfg(); say('已恢复默认网页设置 ✓'); };
 
   /* ===== 2. 动态与碎碎念 ===== */
   const MM_KEY = 'hcg_moments_v1';
@@ -1348,6 +1469,11 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   let petBubbleTimer = null;
   function renderPetSvg(){
     if (!petBody) return;
+    if (cfg.petKind === 'neko' || cfg.petKind === 'custom') {
+      const src = cfg.petKind === 'custom' ? (localStorage.getItem('hcg_custom_pet') || 'assets/neko-pet.jpg') : 'assets/neko-pet.jpg';
+      petBody.innerHTML = `<img class="pet-avatar-img" src="${src}" alt="网页宠物" draggable="false">`;
+      return;
+    }
     petBody.innerHTML = cfg.petKind === 'cat'
       ? `<svg viewBox="0 0 80 80" fill="none">
           <defs>
@@ -1513,7 +1639,63 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   document.getElementById('musVol').oninput = e => { if (musGain) musGain.gain.value = (e.target.value / 100) * 0.45; };
   document.getElementById('musFold').onclick = () => document.getElementById('mini-music').classList.toggle('collapsed');
 
+  /* ===== 5. 每日访客统计（Vercount 实时跨访客计数 + 近 7 日趋势） ===== */
+  async function initVisits(){
+    const elToday = document.getElementById('vsToday'), elYest = document.getElementById('vsYest');
+    const elPv = document.getElementById('vsTotalPv'), elUv = document.getElementById('vsTotalUv');
+    const elDate = document.getElementById('vsTodayDate'), elBars = document.getElementById('vsBars');
+    const elStatus = document.getElementById('vsStatus');
+    if (!elBars) return;
+    const fmtDay = offset => {
+      const d = new Date(Date.now() + 8 * 3600000 - offset * 86400000);
+      return d.toISOString().slice(0, 10);
+    };
+    const days = [6,5,4,3,2,1,0].map(fmtDay);
+    const today = days[6], yest = days[5];
+    if (elDate) elDate.textContent = today;
+    const base = 'https://114514hi-joy.github.io/';
+    const api = 'https://events.vercount.one/api/v2/log';
+    const hitKey = 'hcg_vs_hit_' + today;
+    const isNewSession = !sessionStorage.getItem(hitKey);
+    const fetchCnt = async (url, post) => {
+      const r = await fetch(post ? api : `${api}?url=${encodeURIComponent(url)}`, post
+        ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({url})}
+        : {method:'GET'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return (await r.json()).data || {};
+    };
+    try {
+      const [siteData, todayData, ...pastDatas] = await Promise.all([
+        fetchCnt(base, isNewSession),
+        fetchCnt(`${base}?day=${today}`, isNewSession),
+        ...days.slice(0, 6).map(d => fetchCnt(`${base}?day=${d}`, false).catch(() => ({page_pv:0})))
+      ]);
+      if (isNewSession) sessionStorage.setItem(hitKey, '1');
+      const counts = [...pastDatas.map(x => Number(x.page_pv || 0)), Number(todayData.page_pv || 0)];
+      if (elToday) elToday.textContent = counts[6].toLocaleString();
+      if (elYest) elYest.textContent = counts[5].toLocaleString();
+      if (elPv) elPv.textContent = Number(siteData.site_pv || 0).toLocaleString();
+      if (elUv) elUv.textContent = Number(siteData.site_uv || 0).toLocaleString();
+      const maxVal = Math.max(1, ...counts);
+      elBars.innerHTML = days.map((d, i) => {
+        const v = counts[i];
+        const pct = Math.max(6, Math.round((v / maxVal) * 100));
+        const label = d.slice(5);
+        return `<div class="vs-bar-col${i===6?' today':''}" title="${d}：${v} 次访问">
+          <div class="vs-bar-num">${v}</div>
+          <div class="vs-bar-track"><div class="vs-bar-fill" style="height:${pct}%"></div></div>
+          <div class="vs-bar-day">${i===6?'今日':label}</div>
+        </div>`;
+      }).join('');
+      if (elStatus) elStatus.textContent = 'Vercount · 实时在线统计';
+    } catch {
+      if (elStatus) elStatus.textContent = '统计服务离线 · 显示本地记录';
+      elBars.innerHTML = '<div class="mono" style="grid-column:1/-1;text-align:center;color:var(--mute);font-size:12px">暂时无法连接统计接口，请稍后刷新</div>';
+    }
+  }
+
   applyCfg();
+  initVisits();
 })();
 </script>
 </body>
