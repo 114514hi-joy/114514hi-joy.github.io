@@ -603,7 +603,14 @@ html[data-theme="paper"] .vs-status-pill{color:#0f766e;background:rgba(15,118,11
 .vs-pulse{width:7px;height:7px;border-radius:50%;background:#5eead4;box-shadow:0 0 10px #5eead4;animation:vsPulse 1.8s ease-in-out infinite}
 html[data-theme="paper"] .vs-pulse{background:#0f766e;box-shadow:0 0 8px rgba(15,118,110,.5)}
 @keyframes vsPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.72)}}
-@keyframes vsScan{0%{transform:translateY(-20px);opacity:0}18%{opacity:.55}82%{opacity:.55}100%{transform:translateY(175px);opacity:0}}
+@keyframes vsScan{0%{transform:translateY(-20px);opacity:0}18%{opacity:.55}82%{opacity:.55}100%{transform:translateY(215px);opacity:0}}
+@keyframes vsSpin{to{transform:rotate(360deg)}}
+@keyframes vsPing{0%{r:5;opacity:.85}100%{r:16;opacity:0}}
+@keyframes vsDrawLine{to{stroke-dashoffset:0}}
+@keyframes vsEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+.vs-title-grp{display:flex;align-items:center;gap:10px}
+.vs-radar{width:28px;height:28px;flex:none;filter:drop-shadow(0 0 8px rgba(94,234,212,.4))}
+.vs-radar-sweep{transform-origin:14px 14px;animation:vsSpin 3.4s linear infinite}
 .vs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
 .vs-card{
   position:relative;overflow:hidden;padding:16px 18px;border-radius:16px;
@@ -651,23 +658,38 @@ html[data-theme="paper"] .vs-chart{
   background:linear-gradient(90deg,transparent,rgba(94,234,212,.75),transparent);
   animation:vsScan 4.8s linear infinite;
 }
-.vs-chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
-.vs-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;height:132px;padding-top:20px;position:relative;z-index:1}
-.vs-bar-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px}
-.vs-bar-num{font:11px/1 var(--mono);color:var(--mute);font-variant-numeric:tabular-nums}
-.vs-bar-track{width:100%;max-width:38px;flex:1;display:flex;align-items:flex-end;justify-content:center;border-bottom:1px dashed rgba(124,184,255,.22)}
-.vs-bar-fill{
-  position:relative;width:100%;min-height:5px;border-radius:6px 6px 2px 2px;
-  background:linear-gradient(180deg,rgba(94,234,212,.92),rgba(59,130,246,.22));
-  box-shadow:0 0 14px rgba(94,234,212,.28);
-  transition:height .75s cubic-bezier(.22,1,.36,1), filter .2s;
+.vs-chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
+.vs-line-wrap{position:relative;z-index:1;width:100%}
+.vs-line-svg{width:100%;height:178px;display:block;overflow:visible}
+.vs-line-path{fill:none;stroke:#5eead4;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(94,234,212,.55));animation:vsDrawLine 1.15s cubic-bezier(.22,1,.36,1) forwards}
+html[data-theme="paper"] .vs-line-path{stroke:#0d9488;filter:drop-shadow(0 0 6px rgba(13,148,136,.3))}
+.vs-line-guide{stroke:rgba(124,184,255,.14);stroke-width:1;stroke-dasharray:3 4}
+.vs-dot-core{fill:#5eead4;stroke:#0f172a;stroke-width:2;transition:r .18s ease}
+.vs-dot-core.today{fill:var(--red,#e65740);stroke:#fff}
+.vs-dot-ping{fill:none;stroke:var(--red,#e65740);stroke-width:1.6;animation:vsPing 2s ease-out infinite}
+.vs-hit{fill:transparent;cursor:pointer}
+.vs-axis-lbl{font:11px var(--mono);fill:var(--mute)}
+.vs-axis-lbl.today{fill:var(--red,#e65740);font-weight:700}
+.vs-axis-val{font:600 11px var(--mono);fill:var(--fg);opacity:.9}
+.vs-hover-tip{
+  position:absolute;top:6px;right:6px;padding:4px 10px;border-radius:8px;font:11px var(--mono);
+  background:rgba(15,23,42,.75);border:1px solid rgba(94,234,212,.35);color:#5eead4;
+  pointer-events:none;opacity:0;transition:opacity .18s ease;
 }
-.vs-bar-fill::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:#e0f2fe;border-radius:6px 6px 0 0;opacity:.9}
-.vs-bar-col.today .vs-bar-fill{background:linear-gradient(180deg,var(--red,#e65740),rgba(230,87,64,.22));box-shadow:0 0 16px rgba(230,87,64,.38)}
-.vs-bar-col.today .vs-bar-fill::before{background:#fecaca}
-.vs-bar-col:hover .vs-bar-fill{filter:brightness(1.22)}
-.vs-bar-day{font:11px/1 var(--mono);color:var(--mute)}
-.vs-bar-col.today .vs-bar-day{color:var(--red,#e65740);font-weight:700}
+.vs-hover-tip.show{opacity:1}
+.vs-telemetry-bar{
+  position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-top:10px;padding-top:10px;border-top:1px dashed rgba(124,184,255,.2);font:11px var(--mono);color:var(--mute);
+}
+.vs-wave-box{display:flex;align-items:center;gap:8px}
+.vs-wave-svg{width:110px;height:20px;display:block}
+.vs-wave-path{fill:none;stroke:#7cb8ff;stroke-width:1.6;stroke-linecap:round;opacity:.85}
+.vs-eq{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+.vs-eq i{display:block;width:2.5px;height:100%;border-radius:2px;background:#5eead4;transform-origin:bottom;animation:vsEq 1s ease-in-out infinite}
+.vs-eq i:nth-child(2){animation-delay:.18s}
+.vs-eq i:nth-child(3){animation-delay:.36s}
+.vs-eq i:nth-child(4){animation-delay:.54s}
+.vs-eq i:nth-child(5){animation-delay:.72s}
 @media (max-width:720px){.vs-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* ===== 迷你音乐播放器 ===== */
@@ -938,7 +960,16 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
 
   <section class="shell" id="visits">
     <div class="sh">
-      <h2>访客遥测</h2>
+      <div class="vs-title-grp">
+        <svg class="vs-radar" viewBox="0 0 28 28" aria-hidden="true">
+          <defs><linearGradient id="radSweep" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5eead4" stop-opacity=".75"/><stop offset="100%" stop-color="#5eead4" stop-opacity="0"/></linearGradient></defs>
+          <circle cx="14" cy="14" r="12" fill="none" stroke="rgba(94,234,212,.35)" stroke-width="1"/>
+          <circle cx="14" cy="14" r="7" fill="none" stroke="rgba(94,234,212,.22)" stroke-width="1" stroke-dasharray="2 2"/>
+          <path class="vs-radar-sweep" d="M14 14L14 2A12 12 0 0 1 25 9Z" fill="url(#radSweep)"/>
+          <circle cx="14" cy="14" r="2" fill="#5eead4"/>
+        </svg>
+        <h2>访客遥测</h2>
+      </div>
       <div class="vs-status-pill"><i class="vs-pulse"></i><span id="vsStatus">TELEMETRY // SYNCING</span></div>
     </div>
     <div class="vs-grid">
@@ -969,10 +1000,22 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     </div>
     <div class="vs-chart gl-card">
       <div class="vs-chart-hd">
-        <strong style="font:600 13px var(--sans);letter-spacing:.03em">7-DAY FLUX MATRIX // 近 7 日访问趋势</strong>
+        <strong style="font:600 13px var(--sans);letter-spacing:.03em">7-DAY FLUX CURVE // 近 7 日访问折线图</strong>
         <span class="mono" style="font-size:11px;color:var(--mute)">SYNC: VERCOUNT_V2 · TZ: UTC+08</span>
       </div>
-      <div class="vs-bars" id="vsBars"></div>
+      <div class="vs-line-wrap" id="vsBars">
+        <div class="vs-hover-tip" id="vsTip"></div>
+      </div>
+      <div class="vs-telemetry-bar">
+        <div class="vs-wave-box">
+          <span>SIGNAL WAVE</span>
+          <svg class="vs-wave-svg" viewBox="0 0 110 20"><path class="vs-wave-path" id="vsWave" d="M0 10 L110 10"/></svg>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span class="vs-eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span id="vsUptime">UPTIME 00:00:00</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1705,22 +1748,91 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       countTo(elPv, siteData.site_pv || 0);
       countTo(elUv, siteData.site_uv || 0);
       const maxVal = Math.max(1, ...counts);
-      elBars.innerHTML = days.map((d, i) => {
-        const v = counts[i];
-        const pct = Math.max(6, Math.round((v / maxVal) * 100));
-        const label = d.slice(5);
-        return `<div class="vs-bar-col${i===6?' today':''}" title="${d}：${v} 次访问">
-          <div class="vs-bar-num">${v}</div>
-          <div class="vs-bar-track"><div class="vs-bar-fill" style="height:${pct}%"></div></div>
-          <div class="vs-bar-day">${i===6?'今日':label}</div>
-        </div>`;
+      const W = 640, H = 178, padX = 40, padTop = 26, padBot = 30;
+      const chartH = H - padTop - padBot, stepX = (W - padX * 2) / 6;
+      const pts = counts.map((v, i) => ({
+        x: Math.round(padX + i * stepX),
+        y: Math.round(padTop + chartH - (v / maxVal) * (chartH - 12)),
+        v, d: days[i]
+      }));
+      let lineD = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const cx = (pts[i].x + pts[i+1].x) / 2;
+        lineD += ` C ${cx} ${pts[i].y}, ${cx} ${pts[i+1].y}, ${pts[i+1].x} ${pts[i+1].y}`;
+      }
+      const areaD = `${lineD} L ${pts[6].x} ${H - padBot} L ${pts[0].x} ${H - padBot} Z`;
+      const guides = pts.map(p => `<line class="vs-line-guide" x1="${p.x}" y1="${padTop}" x2="${p.x}" y2="${H - padBot}"/>`).join('');
+      const hLines = [0, 0.5, 1].map(r => {
+        const y = Math.round(padTop + chartH * r);
+        return `<line class="vs-line-guide" x1="${padX - 10}" y1="${y}" x2="${W - padX + 10}" y2="${y}"/>`;
       }).join('');
+      const dots = pts.map((p, i) => {
+        const isToday = i === 6;
+        const lbl = isToday ? '今日' : p.d.slice(5);
+        return `
+          ${isToday ? `<circle class="vs-dot-ping" cx="${p.x}" cy="${p.y}" r="5"/>` : ''}
+          <circle class="vs-dot-core${isToday ? ' today' : ''}" cx="${p.x}" cy="${p.y}" r="${isToday ? 5 : 4}"/>
+          <text class="vs-axis-val" x="${p.x}" y="${p.y - 11}" text-anchor="middle">${p.v}</text>
+          <text class="vs-axis-lbl${isToday ? ' today' : ''}" x="${p.x}" y="${H - 8}" text-anchor="middle">${lbl}</text>
+          <circle class="vs-hit" cx="${p.x}" cy="${p.y}" r="18" data-d="${p.d}" data-v="${p.v}"/>
+        `;
+      }).join('');
+      elBars.innerHTML = `<div class="vs-hover-tip" id="vsTip"></div>
+        <svg class="vs-line-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="vsAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#5eead4" stop-opacity=".35"/>
+              <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${hLines}${guides}
+          <path d="${areaD}" fill="url(#vsAreaGrad)"/>
+          <path id="vsMainCurve" class="vs-line-path" d="${lineD}" stroke-dasharray="1400" stroke-dashoffset="1400"/>
+          <circle r="3.5" fill="#e0f2fe" filter="drop-shadow(0 0 6px #5eead4)">
+            <animateMotion dur="3.6s" repeatCount="indefinite" path="${lineD}"/>
+          </circle>
+          ${dots}
+        </svg>`;
+      const tip = document.getElementById('vsTip');
+      elBars.querySelectorAll('.vs-hit').forEach(hit => {
+        hit.addEventListener('mouseenter', () => {
+          if (!tip) return;
+          tip.textContent = `${hit.dataset.d} // ${hit.dataset.v} VISITS`;
+          tip.classList.add('show');
+        });
+        hit.addEventListener('mouseleave', () => { if (tip) tip.classList.remove('show'); });
+      });
       if (elStatus) elStatus.textContent = 'TELEMETRY // ONLINE';
     } catch {
       if (elStatus) elStatus.textContent = 'TELEMETRY // OFFLINE';
-      elBars.innerHTML = '<div class="mono" style="grid-column:1/-1;text-align:center;color:var(--mute);font-size:12px">暂时无法连接统计接口，请稍后刷新</div>';
+      elBars.innerHTML = '<div class="mono" style="text-align:center;color:var(--mute);font-size:12px;padding:30px 0">暂时无法连接统计接口，请稍后刷新</div>';
     }
   }
+  (function initTelemetryMotion(){
+    const wave = document.getElementById('vsWave'), up = document.getElementById('vsUptime');
+    const tStart = Date.now();
+    let phase = 0;
+    function tick(){
+      phase += 0.14;
+      if (wave) {
+        let d = 'M 0 10';
+        for (let x = 4; x <= 110; x += 4) {
+          const y = 10 + Math.sin(x * 0.13 + phase) * 4.2 + Math.cos(x * 0.27 - phase * 1.4) * 2.2;
+          d += ` L ${x} ${y.toFixed(1)}`;
+        }
+        wave.setAttribute('d', d);
+      }
+      if (up) {
+        const s = Math.floor((Date.now() - tStart) / 1000);
+        const hh = String(Math.floor(s / 3600)).padStart(2,'0');
+        const mm = String(Math.floor((s % 3600) / 60)).padStart(2,'0');
+        const ss = String(s % 60).padStart(2,'0');
+        up.textContent = `UPTIME ${hh}:${mm}:${ss}`;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
 
   applyCfg();
   initVisits();
