@@ -1470,9 +1470,9 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   let petBubbleTimer = null;
   function renderPetSvg(){
     if (!petBody) return;
-    let src = 'assets/deepseek-pet.jpg';
+    let src = 'assets/deepseek-pet.jpg?v=2';
     if (cfg.petKind === 'neko') src = 'assets/neko-pet.jpg';
-    else if (cfg.petKind === 'custom') src = localStorage.getItem('hcg_custom_pet') || 'assets/deepseek-pet.jpg';
+    else if (cfg.petKind === 'custom') src = localStorage.getItem('hcg_custom_pet') || 'assets/deepseek-pet.jpg?v=2';
     petBody.innerHTML = `<img class="pet-avatar-img" src="${src}" alt="网页宠物" draggable="false">`;
   }
   try {
