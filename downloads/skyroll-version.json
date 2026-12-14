@@ -1,6 +1,6 @@
 {
-  "versionCode": 203,
-  "versionName": "2.2.0",
-  "changelog": "6大世界48关+第7世界「∞ 无尽深渊」(地图无限、加速封顶可控)、10款3D皮肤",
+  "versionCode": 204,
+  "versionName": "2.2.1",
+  "changelog": "修复高速关卡及无尽模式跳板飞越落点的必死BUG（全关60fps物理实测100%可过）",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
