@@ -1,6 +1,6 @@
 {
-  "versionCode": 204,
-  "versionName": "2.2.1",
-  "changelog": "修复高速关卡及无尽模式跳板飞越落点的必死BUG（全关60fps物理实测100%可过）",
+  "versionCode": 205,
+  "versionName": "2.2.2",
+  "changelog": "引入120Hz物理子步检测，彻底修复高速跳跃落地穿地板与低帧跳格BUG",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
