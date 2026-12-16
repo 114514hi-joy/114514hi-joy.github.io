@@ -1,6 +1,6 @@
 {
-  "versionCode": 206,
-  "versionName": "2.2.3",
-  "changelog": "修复3格激光+深渊跳板边缘起跳差0.1格踩空问题，跳跃跨度校准至4.25格并保留120Hz子步",
+  "versionCode": 207,
+  "versionName": "2.2.4",
+  "changelog": "最低兼容降至Android 8.1 (API 27)，支持32/64位及手表/手机通用安装",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
