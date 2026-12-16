@@ -1,6 +1,6 @@
 {
-  "versionCode": 208,
-  "versionName": "2.2.5",
-  "changelog": "新增「复活钥匙」系统（40积分/把，商店可购买，撞毁时可消耗钥匙带1.8秒金色无敌护盾原地复活）",
+  "versionCode": 209,
+  "versionName": "2.3.0",
+  "changelog": "不死图腾复活(MC绿金粒子爆炸+神圣铃音+3D图腾虚影)、新增宝石磁铁/充能护盾/幸运盲盒玩法",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
