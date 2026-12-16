@@ -1,6 +1,6 @@
 {
-  "versionCode": 209,
-  "versionName": "2.3.0",
-  "changelog": "不死图腾复活(MC绿金粒子爆炸+神圣铃音+3D图腾虚影)、新增宝石磁铁/充能护盾/幸运盲盒玩法",
+  "versionCode": 210,
+  "versionName": "2.3.1",
+  "changelog": "取消每局复活次数限制，拥有不死图腾或积分即可连续复活",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
