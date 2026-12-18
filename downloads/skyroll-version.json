@@ -1,6 +1,6 @@
 {
-  "versionCode": 221,
-  "versionName": "2.4.1",
-  "changelog": "UI 重做为哑光暗色极简风（去除了七彩渐变与透明塑料边框），修复结算误触并适配手机大屏",
+  "versionCode": 222,
+  "versionName": "2.4.2",
+  "changelog": "排行榜切换至 Supabase 直连节点（国内手表免代理 0% 丢包上榜），同步优化报错提示",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }

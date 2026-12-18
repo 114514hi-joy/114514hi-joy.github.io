@@ -917,7 +917,7 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       </div>
       <div class="fs-item">
         <div>
-          <div class="mono">03 · Android 8.1+ 手机/WearOS APK · v2.4.1</div>
+          <div class="mono">03 · Android 8.1+ 手机/WearOS APK · v2.4.2</div>
           <h3>滚动的天空（skyroll-wear.apk）</h3>
           <p>3D 跑酷小游戏，哑光暗色极简 UI、6 大世界 48 关 + 无尽深渊、10 款皮肤、不死图腾复活、全网双榜排行、死亡防误触与手机/手表双端自适应。</p>
         </div>
@@ -1870,7 +1870,8 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
   })();
 
   (function initSkyrollLeaderboard(){
-    const API = 'https://skyroll-leaderboard.3585001644.workers.dev/leaderboard';
+    const SB_URL = 'https://wdomabasqxjhqskzpmeq.supabase.co/rest/v1/skyroll_scores?select=device_id,name,endless_best,cleared_count,total_stars,updated_at&limit=200';
+    const SB_KEY = 'sb_publishable_BwcKH4Pk65p1WpAZB0dTFg_bsgWnCtG';
     const elList = document.getElementById('lbList');
     const elMeta = document.getElementById('lbMeta');
     const btnEndless = document.getElementById('lbTabEndless');
@@ -1912,9 +1913,23 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
     async function load() {
       if (elMeta) elMeta.textContent = 'SYNCING…';
       try {
-        const res = await fetch(`${API}?t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(SB_URL, {
+          cache: 'no-store',
+          headers: { 'apikey': SB_KEY, 'Authorization': `Bearer ${SB_KEY}` }
+        });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        data = await res.json();
+        const rows = await res.json();
+        const endless = rows
+          .filter(r => (r.endless_best || 0) > 0)
+          .sort((a, b) => b.endless_best - a.endless_best || String(a.updated_at).localeCompare(String(b.updated_at)))
+          .slice(0, 50)
+          .map((r, i) => ({ rank: i + 1, name: r.name, score: r.endless_best }));
+        const progress = rows
+          .filter(r => (r.cleared_count || 0) > 0)
+          .sort((a, b) => b.cleared_count - a.cleared_count || b.total_stars - a.total_stars || String(a.updated_at).localeCompare(String(b.updated_at)))
+          .slice(0, 50)
+          .map((r, i) => ({ rank: i + 1, name: r.name, cleared: r.cleared_count, stars: r.total_stars }));
+        data = { endless, progress, totalPlayers: rows.length };
         if (elMeta) elMeta.textContent = `ONLINE · ${data.totalPlayers || 0} PLAYERS`;
         render();
       } catch {
