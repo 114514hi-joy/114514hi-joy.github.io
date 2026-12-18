@@ -1,6 +1,6 @@
 {
-  "versionCode": 210,
-  "versionName": "2.3.1",
-  "changelog": "取消每局复活次数限制，拥有不死图腾或积分即可连续复活",
+  "versionCode": 220,
+  "versionName": "2.4.0",
+  "changelog": "新增全网双榜排行（无尽/通关）、修复结算误触并适配手机大屏",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }

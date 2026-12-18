@@ -917,9 +917,9 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       </div>
       <div class="fs-item">
         <div>
-          <div class="mono">03 · Android 8.1+ / WearOS APK · 110 KB · v2.3.1</div>
+          <div class="mono">03 · Android 8.1+ 手机/WearOS APK · v2.4.0</div>
           <h3>滚动的天空（skyroll-wear.apk）</h3>
-          <p>3D 跑酷小游戏，6 大世界 48 关 + 无尽深渊、10 款几何皮肤、不死图腾复活、磁铁/护盾/盲盒与在线更新。</p>
+          <p>3D 跑酷小游戏，6 大世界 48 关 + 无尽深渊、10 款皮肤、不死图腾复活、全网双榜排行、死亡防误触与手机/手表双端自适应。</p>
         </div>
         <div class="fs-acts">
           <button type="button" class="btn fs-cp" data-file="downloads/skyroll-wear.apk">复制链接</button>
@@ -947,6 +947,26 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
           <button type="button" class="btn fs-cp" data-file="downloads/home-guard-wear.apk">复制链接</button>
           <a class="btn" href="downloads/home-guard-wear.apk" download="home-guard-wear.apk">下载文件 ↓</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shell" id="leaderboard">
+    <div class="sh rv">
+      <h2>滚动的天空 · 全网排行榜</h2>
+      <div class="mm-head-acts">
+        <div class="mono" id="lbMeta">SYNCING…</div>
+        <button type="button" class="btn" id="lbRefreshBtn" style="padding:6px 12px;font-size:12px">刷新 ↻</button>
+      </div>
+    </div>
+    <div class="gl-card" style="padding:16px 18px;border-radius:16px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+        <button type="button" class="btn" id="lbTabEndless" style="padding:7px 14px;font-size:12px;border-color:#f59e0b;color:#fde68a">无尽深渊</button>
+        <button type="button" class="btn" id="lbTabProgress" style="padding:7px 14px;font-size:12px">关卡通关</button>
+        <span class="mono" style="margin-left:auto;font-size:11px;color:var(--mute)">与手表/手机端数据实时互通</span>
+      </div>
+      <div id="lbList" style="display:grid;gap:8px">
+        <div class="mono" style="text-align:center;color:var(--mute);font-size:12px;padding:18px 0">正在拉取全网排名…</div>
       </div>
     </div>
   </section>
@@ -1847,6 +1867,65 @@ html[data-style="xh"] .cfg-panel{background:var(--glass-strong);backdrop-filter:
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
+  })();
+
+  (function initSkyrollLeaderboard(){
+    const API = 'https://skyroll-leaderboard.3585001644.workers.dev/leaderboard';
+    const elList = document.getElementById('lbList');
+    const elMeta = document.getElementById('lbMeta');
+    const btnEndless = document.getElementById('lbTabEndless');
+    const btnProgress = document.getElementById('lbTabProgress');
+    const btnRefresh = document.getElementById('lbRefreshBtn');
+    if (!elList) return;
+    let mode = 'endless';
+    let data = { endless: [], progress: [], totalPlayers: 0 };
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function setTabUI() {
+      const onE = mode === 'endless';
+      btnEndless.style.borderColor = onE ? '#f59e0b' : '';
+      btnEndless.style.color = onE ? '#fde68a' : '';
+      btnProgress.style.borderColor = !onE ? '#5eead4' : '';
+      btnProgress.style.color = !onE ? '#99f6e4' : '';
+    }
+    function render() {
+      setTabUI();
+      const rows = mode === 'endless' ? (data.endless || []) : (data.progress || []);
+      if (!rows.length) {
+        elList.innerHTML = '<div class="mono" style="text-align:center;color:var(--mute);font-size:12px;padding:18px 0">暂无上榜记录，装上游戏跑一局即可登榜！</div>';
+        return;
+      }
+      elList.innerHTML = rows.slice(0, 20).map(r => {
+        const badgeBg = r.rank === 1 ? '#f59e0b' : r.rank === 2 ? '#94a3b8' : r.rank === 3 ? '#c2410c' : 'rgba(255,255,255,.12)';
+        const border = r.rank === 1 ? 'rgba(253,224,71,.55)' : r.rank === 2 ? 'rgba(203,213,225,.4)' : r.rank === 3 ? 'rgba(253,186,116,.4)' : 'rgba(255,255,255,.08)';
+        const val = mode === 'endless' ? `${r.score} m` : `${r.cleared}/48 · ★${r.stars}`;
+        const valColor = mode === 'endless' ? '#fdba74' : '#4ade80';
+        return `<div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(15,23,42,.55);border:1px solid ${border}">
+          <span style="width:26px;height:26px;border-radius:50%;background:${badgeBg};color:#fff;font-weight:700;font-size:12px;display:inline-flex;align-items:center;justify-content:center;flex:none">${r.rank}</span>
+          <span style="font-size:14px;font-weight:600;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.name)}</span>
+          <span class="mono" style="margin-left:auto;font-size:13px;font-weight:700;color:${valColor};flex:none">${val}</span>
+        </div>`;
+      }).join('');
+    }
+    async function load() {
+      if (elMeta) elMeta.textContent = 'SYNCING…';
+      try {
+        const res = await fetch(`${API}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+        if (elMeta) elMeta.textContent = `ONLINE · ${data.totalPlayers || 0} PLAYERS`;
+        render();
+      } catch {
+        if (elMeta) elMeta.textContent = 'OFFLINE';
+        elList.innerHTML = '<div class="mono" style="text-align:center;color:var(--mute);font-size:12px;padding:18px 0">暂时无法连接排行榜服务，请稍后刷新</div>';
+      }
+    }
+    btnEndless?.addEventListener('click', () => { mode = 'endless'; render(); });
+    btnProgress?.addEventListener('click', () => { mode = 'progress'; render(); });
+    btnRefresh?.addEventListener('click', load);
+    load();
   })();
 
   applyCfg();
