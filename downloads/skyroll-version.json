@@ -1,6 +1,6 @@
 {
-  "versionCode": 224,
-  "versionName": "2.4.4",
-  "changelog": "新增「挑战自我」。在选关页开启，青色幽灵会重现本机最佳路线，支持离线和重启后继续挑战。",
+  "versionCode": 225,
+  "versionName": "2.5.0",
+  "changelog": "手机新增竖屏选关页、赛道预览、最近 10 次战绩、好友头像、个人纪录标记与宝石特效。手表保留原布局。",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
