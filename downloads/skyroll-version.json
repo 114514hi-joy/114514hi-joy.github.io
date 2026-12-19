@@ -1,6 +1,6 @@
 {
-  "versionCode": 226,
-  "versionName": "2.5.1",
-  "changelog": "修复手机竖屏进入游戏后两侧赛道显示不全的问题，调整镜头高度、距离和横向跟随幅度。手表视角不变。",
+  "versionCode": 227,
+  "versionName": "2.6.0",
+  "changelog": "手机动态选关背景、节拍换景、碎裂慢放、好友幽灵金色消散。新增黑洞、星环、雷电、流动熔岩和全息水晶五款皮肤。",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
