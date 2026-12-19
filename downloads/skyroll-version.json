@@ -1,6 +1,6 @@
 {
-  "versionCode": 228,
-  "versionName": "2.7.0",
-  "changelog": "48 关全部加长，新增六个世界的专属机关和场景。保留原有解锁进度，长版最佳与幽灵单独记录。好友请同步更新。",
+  "versionCode": 229,
+  "versionName": "2.7.1",
+  "changelog": "重做第一世界穿云坠落和第二世界机械追击。1-1 约 27% 自动俯冲，2-1 开局约 2 秒首次下砸。无需额外操作。",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
