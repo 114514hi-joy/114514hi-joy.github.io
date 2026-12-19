@@ -1,6 +1,6 @@
 {
-  "versionCode": 230,
-  "versionName": "2.8.0",
-  "changelog": "无尽深渊新增六个区域、五种事件和里程称号。每 500 米挑战首领，收集 3 枚金色能量并撑到结算可获得 30 颗额外宝石。无尽幽灵需重新录制。",
+  "versionCode": 231,
+  "versionName": "2.8.1",
+  "changelog": "无尽模式难度上调，新增单轨窄门、连续变道和首领波间封锁。暗夜改为跟球光圈，远景大幅压暗。保留最高成绩，无尽幽灵需重新跑一局。",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
