@@ -1,6 +1,6 @@
 {
-  "versionCode": 222,
-  "versionName": "2.4.2",
-  "changelog": "排行榜切换至 Supabase 直连节点（国内手表免代理 0% 丢包上榜），同步优化报错提示",
+  "versionCode": 223,
+  "versionName": "2.4.3",
+  "changelog": "新版选关与局内界面，新增走位回放、好友码共享、金色幽灵挑战和离线缓存。",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
