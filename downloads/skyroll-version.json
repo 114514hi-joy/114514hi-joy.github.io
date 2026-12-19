@@ -1,6 +1,6 @@
 {
-  "versionCode": 223,
-  "versionName": "2.4.3",
-  "changelog": "新版选关与局内界面，新增走位回放、好友码共享、金色幽灵挑战和离线缓存。",
+  "versionCode": 224,
+  "versionName": "2.4.4",
+  "changelog": "新增「挑战自我」。在选关页开启，青色幽灵会重现本机最佳路线，支持离线和重启后继续挑战。",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
