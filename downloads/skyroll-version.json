@@ -1,6 +1,6 @@
 {
-  "versionCode": 229,
-  "versionName": "2.7.1",
-  "changelog": "重做第一世界穿云坠落和第二世界机械追击。1-1 约 27% 自动俯冲，2-1 开局约 2 秒首次下砸。无需额外操作。",
+  "versionCode": 230,
+  "versionName": "2.8.0",
+  "changelog": "无尽深渊新增六个区域、五种事件和里程称号。每 500 米挑战首领，收集 3 枚金色能量并撑到结算可获得 30 颗额外宝石。无尽幽灵需重新录制。",
   "apkUrl": "https://114514hi-joy.github.io/downloads/skyroll-wear.apk"
 }
