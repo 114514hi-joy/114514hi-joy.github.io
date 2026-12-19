@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>劳动现场｜2026 国际工人运动 · 蓬勃现场</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --paper: #fbf7ee;
+    --paper-warm: #f4ebd8;
+    --card: #fffdf7;
+    --ink: #171a18;
+    --ink-2: #444743;
+    --ink-mute: #747269;
+    --red: #c92a1d;
+    --red-hi: #e03a26;
+    --gold: #e39d1e;
+    --gold-soft: #fdf2d6;
+    --pine: #135c4e;
+    --pine-soft: #e4f3ee;
+    --line: rgba(23, 26, 24, .12);
+    --line-strong: rgba(23, 26, 24, .26);
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font: 15.5px/1.8 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  h1, h2, h3, .serif { font-family: "Songti SC", STSong, SimSun, Georgia, serif; }
+
+  .wrap { width: min(92%, 1260px); margin: 0 auto; }
+
+  /* Bright Crisp Topbar */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(251, 247, 238, .9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 900 20px "Songti SC", SimSun, serif;
+    letter-spacing: .1em;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .brand-sun {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--gold));
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+  }
+  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 14px; font-weight: 700; color: var(--ink-2); }
+  .nav-links a { position: relative; padding: 6px 0; transition: color .2s; white-space: nowrap; }
+  .nav-links a:hover, .nav-links a.on { color: var(--red); }
+  .nav-links a.on::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2.5px;
+    background: var(--red);
+  }
+  .nav-dl {
+    padding: 6px 14px !important;
+    background: var(--red);
+    color: #fff !important;
+    border-radius: 2px;
+  }
+  .nav-dl:hover { background: #ad2116; }
+  .prog {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2.5px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--red), var(--gold));
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+
+  /* Vibrant Sunrise Hero */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      repeating-conic-gradient(from -10deg at 70% 52%, rgba(227, 157, 30, .065) 0deg 10deg, transparent 10deg 22deg),
+      linear-gradient(115deg, #fbf7ee 0%, #f9eed7 58%, #f5dfc1 100%);
+    border-bottom: 3px solid var(--ink);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.02fr 1.18fr;
+    gap: 36px;
+    align-items: center;
+    padding: 52px 0 48px;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    padding: 5px 14px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 5.4vw, 76px);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: .04em;
+    color: var(--ink);
+  }
+  .hero h1 em { color: var(--red); font-style: normal; }
+  .hero-lead {
+    margin: 20px 0 28px;
+    font-size: 16.5px;
+    color: var(--ink-2);
+    line-height: 1.85;
+    max-width: 30em;
+  }
+  .hero-acts { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn-red {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 26px;
+    background: var(--red);
+    color: #fff;
+    font-weight: 800;
+    font-size: 14.5px;
+    letter-spacing: .06em;
+    transition: transform .18s, background .18s, box-shadow .18s;
+  }
+  .btn-red:hover { background: #ad2116; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(201,42,29,.25); }
+  .btn-out {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 14.5px;
+    letter-spacing: .04em;
+    background: rgba(255,253,247,.7);
+    transition: all .18s;
+  }
+  .btn-out:hover { background: var(--ink); color: var(--paper); }
+
+  /* Vivid Color Woodcut Frame */
+  .hero-art {
+    position: relative;
+    border: 3px solid var(--ink);
+    background: #f2e4ca;
+    box-shadow: 12px 12px 0 var(--red);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+  }
+  .hero-art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 34%;
+    display: block;
+    filter: saturate(1.12) contrast(1.04) brightness(1.03);
+    transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+  }
+  .hero-art:hover img { transform: scale(1.03); }
+  .hero-art-cap {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    background: rgba(251, 247, 238, .92);
+    border: 1.5px solid var(--ink);
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    color: var(--ink);
+  }
+
+  /* Vibrant Breakthrough Strip */
+  .wins {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-top: 0;
+    box-shadow: 0 10px 28px rgba(23,26,24,.06);
+  }
+  .win {
+    padding: 24px 22px;
+    border-right: 1px solid var(--line);
+    text-align: left;
+    transition: background .2s;
+  }
+  .win:last-child { border-right: 0; }
+  .win:hover { background: var(--gold-soft); }
+  .win-num { font: 900 clamp(30px, 3vw, 44px) Georgia, serif; color: var(--red); line-height: 1.08; }
+  .win-num span { font-size: .58em; color: var(--ink); margin-left: 2px; }
+  .win-title { margin-top: 8px; font-size: 14.5px; font-weight: 800; color: var(--ink); }
+  .win-sub { margin-top: 4px; font-size: 12.5px; color: var(--ink-mute); }
+
+  /* Section Headings */
+  .sec-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 68px 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 3px solid var(--ink);
+  }
+  .sec-kicker { font-size: 12px; font-weight: 800; letter-spacing: .16em; color: var(--red); margin-bottom: 4px; }
+  .sec-head h2 { font-size: clamp(28px, 3vw, 42px); font-weight: 900; letter-spacing: .04em; }
+  .sec-meta { font-size: 13px; color: var(--ink-mute); font-weight: 700; }
+
+  /* Clean Filter + Vibrant Editorial Index */
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    padding: 7px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--ink-2);
+    border: 1.5px solid var(--line-strong);
+    background: var(--card);
+    transition: all .16s;
+  }
+  .tab:hover { border-color: var(--red); color: var(--red); }
+  .tab.on { background: var(--red); border-color: var(--red); color: #fff; }
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card);
+    border: 1.5px solid var(--ink);
+    padding: 0 12px;
+    width: min(290px, 100%);
+  }
+  .search input {
+    width: 100%;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    font: 14px/1 "PingFang SC", sans-serif;
+    padding: 9px 0;
+    outline: none;
+  }
+
+  .list-wrap {
+    background: var(--card);
+    border: 2px solid var(--ink);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 92px 118px 168px 1fr 110px;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    transition: background .16s, padding-left .18s;
+  }
+  .row:last-child { border-bottom: 0; }
+  .row:hover { background: var(--gold-soft); padding-left: 26px; }
+  .r-date { font: 700 13.5px Georgia, serif; color: var(--red); }
+  .r-country { font: 900 19px "Songti SC", SimSun, serif; color: var(--ink); }
+  .r-sector { font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
+  .r-sum { font-size: 14px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .r-tag {
+    justify-self: end;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .tag-win { background: var(--pine-soft); color: var(--pine); }
+  .tag-act { background: #fde8e5; color: var(--red); }
+  .tag-plan { background: var(--gold-soft); color: #9c620a; }
+
+  /* Cross-border Vitality Banner */
+  .banner {
+    margin-top: 56px;
+    background: linear-gradient(120deg, var(--pine) 0%, #196b5b 62%, #1d7560 100%);
+    color: #fffdf7;
+    border: 3px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--gold);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 1fr 1.45fr;
+    gap: 32px;
+    align-items: center;
+  }
+  .banner small { color: #ffd98a; font-size: 12px; font-weight: 800; letter-spacing: .16em; }
+  .banner h2 { font-size: clamp(28px, 3vw, 42px); margin: 10px 0 14px; line-height: 1.2; color: #fff; }
+  .banner p { font-size: 15px; line-height: 1.85; color: rgba(255,253,247,.9); margin-bottom: 18px; }
+  .banner-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 13.5px;
+  }
+  .banner-btn:hover { background: #f2b138; }
+  .b-cards { display: grid; gap: 14px; }
+  .b-card {
+    background: rgba(255, 253, 247, .12);
+    border-left: 4px solid var(--gold);
+    padding: 16px 18px;
+  }
+  .b-card strong { display: block; font-size: 15.5px; margin-bottom: 4px; color: #fff; }
+  .b-card span { font-size: 13.8px; color: rgba(255,253,247,.9); line-height: 1.7; }
+
+  /* Full-Color Vivid Photo Gallery */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .photo-card {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    cursor: zoom-in;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .photo-card:hover { transform: translateY(-4px); box-shadow: 8px 8px 0 var(--red); }
+  .photo-frame {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--paper-warm);
+    position: relative;
+    border-bottom: 2px solid var(--ink);
+  }
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+  }
+  .photo-frame img.poster-fit { object-fit: contain; background: #f3ead7; }
+  .photo-card:hover .photo-frame img { transform: scale(1.045); }
+  .photo-loc {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    background: var(--red);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 2px 9px;
+    letter-spacing: .06em;
+  }
+  .photo-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .photo-body h3 { font-size: 18px; font-weight: 900; color: var(--ink); }
+  .photo-body p { font-size: 13.5px; color: var(--ink-2); line-height: 1.65; }
+  .photo-body .src { margin-top: auto; padding-top: 8px; font-size: 12px; font-weight: 700; color: var(--pine); }
+
+  /* Bright Editorial Insights */
+  .essays {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .essay-card {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-top: 5px solid var(--red);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .essay-card:nth-child(2) { border-top-color: var(--pine); }
+  .essay-card:nth-child(3) { border-top-color: var(--gold); }
+  .essay-card small { font: 900 12px Georgia, serif; color: var(--ink-mute); letter-spacing: .12em; }
+  .essay-card h3 { font-size: 21px; line-height: 1.32; color: var(--ink); }
+  .essay-card p { font-size: 14.5px; color: var(--ink-2); line-height: 1.85; }
+  .essay-refs { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line-strong); display: flex; flex-wrap: wrap; gap: 10px; }
+  .essay-refs button { font-size: 13px; font-weight: 800; color: var(--pine); text-decoration: underline; text-underline-offset: 4px; }
+  .essay-refs button:hover { color: var(--red); }
+
+  /* Footer */
+  footer {
+    margin-top: 72px;
+    border-top: 3px double var(--ink);
+    padding: 24px 0 42px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--ink-mute);
+  }
+  .foot-acts { display: flex; flex-wrap: wrap; gap: 18px; font-weight: 800; color: var(--ink); }
+  .foot-acts a:hover { color: var(--red); }
+
+  /* Bright Magazine Detail Drawer */
+  .mask {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgba(23, 26, 24, .56);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s;
+  }
+  .mask.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 46;
+    width: min(560px, 100vw);
+    background: var(--paper);
+    border-left: 3px solid var(--ink);
+    transform: translateX(100%);
+    transition: transform .26s cubic-bezier(.16, 1, .3, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .drawer.open { transform: translateX(0); }
+  .dr-head {
+    padding: 18px 22px;
+    background: var(--red);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .dr-head small { font-size: 12px; font-weight: 700; opacity: .9; display: block; letter-spacing: .06em; }
+  .dr-head h2 { font-size: 26px; margin-top: 2px; }
+  .dr-close { border: 1.5px solid rgba(255,255,255,.7); color: #fff; padding: 5px 12px; font-size: 13px; font-weight: 700; }
+  .dr-close:hover { background: #fff; color: var(--red); }
+  .dr-body { padding: 22px; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 16px; }
+  .dr-pic { border: 2px solid var(--ink); background: var(--card); overflow: hidden; cursor: zoom-in; }
+  .dr-pic img { width: 100%; max-height: 250px; object-fit: cover; display: block; }
+  .dr-pic figcaption { padding: 8px 12px; font-size: 12.5px; color: var(--ink-mute); border-top: 1px solid var(--line); }
+  .dr-q { font: 900 21px "Songti SC", SimSun, serif; color: var(--ink); line-height: 1.38; }
+  .dr-p { font-size: 15px; color: var(--ink-2); line-height: 1.85; }
+  .dr-op { background: var(--card); border-left: 4px solid var(--red); padding: 14px 16px; }
+  .dr-op b { display: block; color: var(--red); font-size: 12.5px; letter-spacing: .08em; margin-bottom: 5px; }
+  .dr-op p { font-size: 14.2px; color: var(--ink); line-height: 1.78; }
+  .dr-watch { background: var(--pine-soft); border-left: 4px solid var(--pine); padding: 12px 16px; font-size: 14px; color: var(--ink); }
+  .dr-watch b { color: var(--pine); margin-right: 6px; }
+  .dr-src { font-size: 13.5px; font-weight: 700; color: var(--pine); }
+  .dr-src a { text-decoration: underline; text-underline-offset: 4px; }
+  .dr-foot {
+    padding: 14px 22px;
+    border-top: 2px solid var(--ink);
+    background: var(--paper-warm);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .dr-btn { border: 1.5px solid var(--ink); background: var(--card); padding: 6px 14px; font-size: 13px; font-weight: 800; }
+  .dr-btn:hover { background: var(--ink); color: #fff; }
+
+  /* Full-Color Lightbox */
+  .lb-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(23, 26, 24, .82);
+    backdrop-filter: blur(6px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .lb-mask.open { display: flex; }
+  .lb-box {
+    width: min(980px, 100%);
+    max-height: 92vh;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .lb-top {
+    padding: 12px 18px;
+    background: var(--paper-warm);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .lb-top b { font: 900 17px "Songti SC", SimSun, serif; }
+  .lb-acts { display: flex; gap: 8px; align-items: center; }
+  .lb-acts a, .lb-acts button { padding: 5px 12px; font-size: 13px; font-weight: 800; border: 1.5px solid var(--ink); background: var(--card); }
+  .lb-acts a { background: var(--red); border-color: var(--red); color: #fff; }
+  .lb-stage { background: #1e2220; display: flex; align-items: center; justify-content: center; }
+  .lb-stage img { max-width: 100%; max-height: 68vh; object-fit: contain; display: block; }
+  .lb-cap { padding: 12px 18px; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); }
+  .lb-cap a { color: var(--pine); font-weight: 700; margin-left: 8px; text-decoration: underline; }
+
+  @media (max-width: 980px) {
+    .hero-grid, .banner, .essays { grid-template-columns: 1fr; }
+    .wins { grid-template-columns: repeat(2, 1fr); }
+    .win:nth-child(2) { border-right: 0; }
+    .win:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .row { grid-template-columns: 78px 96px 1fr; gap: 6px 12px; }
+    .r-sum, .r-tag { grid-column: 1 / -1; justify-self: start; white-space: normal; }
+  }
+  @media (max-width: 620px) {
+    .nav-links { gap: 14px; font-size: 13px; }
+    .nav-links a:nth-child(3) { display: none; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .sec-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .hero-art { box-shadow: 6px 6px 0 var(--red); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#"><span class="brand-sun">✹</span>劳动现场</a>
+    <div class="nav-links">
+      <a href="#cases">二十国行动</a>
+      <a href="#gallery">鲜活现场</a>
+      <a href="#review">观察与收获</a>
+      <a href="assets/labor_poster_2026_detailed.png" download="2026国际工人运动详表海报.png" class="nav-dl">下载 2K 海报</a>
+    </div>
+  </div>
+  <div class="prog" id="prog"></div>
+</nav>
+
+<!-- Vibrant Sunrise Hero -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="hero-badge">2026.10 — 12 · 全球劳工蓬勃现场</div>
+      <h1>劳动者<em>正在前行</em></h1>
+      <p class="hero-lead">从首尔首班车前赢下 3.5% 加薪与 500 个新岗位、加拿大仓库落地首份三年集体协议，到六大洲二十个国家的跨国携手——看见具体而有力的谈判成果，看见走向团结的朝气与行动。</p>
+      <div class="hero-acts">
+        <a class="btn-red" href="#cases">浏览 20 国行动名录 →</a>
+        <a class="btn-out" href="#gallery">查看全彩现场影像</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/hero-art.jpg" alt="工人昂扬向前的复古版画主视觉">
+      <span class="hero-art-cap">六大洲 · 二十国一线行动纪实</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- Breakthroughs Strip -->
+  <section class="wins" aria-label="关键进展与行动规模">
+    <button type="button" class="win" data-open="0">
+      <div class="win-num">3.5<span>%</span></div>
+      <div class="win-title">首尔地铁 · 赢下加薪与扩编</div>
+      <div class="win-sub">凌晨谈妥 +3.5% 与增聘 500 人 →</div>
+    </button>
+    <button type="button" class="win" data-open="10">
+      <div class="win-num">800<span>人</span></div>
+      <div class="win-title">加拿大 · 首份亚马逊三年定约</div>
+      <div class="win-sub">期末时薪升至 29 加元 →</div>
+    </button>
+    <button type="button" class="win" data-open="16">
+      <div class="win-num">30<span>万+</span></div>
+      <div class="win-title">爱尔兰 · 公共部门万众齐心</div>
+      <div class="win-sub">2009 年以来最大单日联合行动 →</div>
+    </button>
+    <button type="button" class="win" data-open="19">
+      <div class="win-num">100<span>座港</span></div>
+      <div class="win-title">25 国码头 · 跨国和平联合日</div>
+      <div class="win-sub">跨越五大洲协同守护海员安全 →</div>
+    </button>
+  </section>
+
+  <!-- 20-Country Interactive Directory -->
+  <div class="sec-head" id="cases">
+    <div>
+      <div class="sec-kicker">GLOBAL DIRECTORY · 20 NATIONS</div>
+      <h2>二十国行动名录</h2>
+    </div>
+    <div class="sec-meta" id="countMeta">共 20 个国家/地区 · 点击任意一行查看完整记录</div>
+  </div>
+
+  <div class="toolbar">
+    <div class="tabs" id="areaTabs"></div>
+    <label class="search">
+      <span style="color:var(--ink-mute);font-size:13px">⌕</span>
+      <input id="qInput" type="search" placeholder="搜索国家、工会、行业或诉求…">
+    </label>
+  </div>
+  <div class="list-wrap" id="listWrap"></div>
+
+  <!-- Transnational Solidarity Banner -->
+  <section class="banner">
+    <div>
+      <small>TRANSNATIONAL SOLIDARITY · 跨国协同</small>
+      <h2>跨越国界的<br>联合行动浪潮</h2>
+      <p>从横跨五大洲的百座港口，到“黑色星期五”覆盖二十国的电商仓库，2026 年的劳动者用更默契的跨国联动，把分散在各地的诉求汇成了清晰而有力的共同声音。</p>
+      <a class="banner-btn" href="https://uniglobalunion.org/news/map26/" target="_blank" rel="noopener">查看 UNI 跨国公告 ↗</a>
+    </div>
+    <div class="b-cards">
+      <div class="b-card">
+        <strong>亚马逊“黑五”跨国行动（11 月 27—30 日 · 约 20 国）</strong>
+        <span>UNI 全球工会与进步国际在消费高峰期协同德国、美国、印度、巴西等 20 国仓库与配送员工，围绕加薪与集体谈判权同步发声。</span>
+      </div>
+      <div class="b-card">
+        <strong>国际码头工人联合行动日（10 月底—11 月初 · 25 国约 100 座港口）</strong>
+        <span>WFTU 与法、意、希、爱、印、土等 25 国码头工会携手呼吁和平与海员安全，展现出强劲的跨国行业团结力。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Color Gallery -->
+  <div class="sec-head" id="gallery">
+    <div>
+      <div class="sec-kicker">VIVID ARCHIVE · 12 FRAMES</div>
+      <h2>全彩现场影像</h2>
+    </div>
+    <div class="sec-meta">点击任意照片查看大图并保存原图</div>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+
+  <!-- Editorial Takeaways -->
+  <div class="sec-head" id="review">
+    <div>
+      <div class="sec-kicker">OBSERVATION · COLLECTIVE POWER</div>
+      <h2>谈判桌上的真实收获</h2>
+    </div>
+    <div class="sec-meta">点击底部标签对照具体国家档案</div>
+  </div>
+  <div class="essays">
+    <article class="essay-card">
+      <small>01 / BREAKTHROUGH</small>
+      <h3>看得见的实在进展</h3>
+      <p>首尔地铁在首班车前落定 3.5% 加薪与增聘 500 人；加拿大亚马逊仓库签下三年定约，明确 29 加元期末时薪；美国乔治·华盛顿大学研究生雇员高票批准首份集体合同——每一份落纸的条款，都是集体发声换来的扎实起点。</p>
+      <div class="essay-refs">
+        <button type="button" data-open="0">首尔地铁</button>
+        <button type="button" data-open="10">加拿大仓库</button>
+        <button type="button" data-open="11">美国高校</button>
+      </div>
+    </article>
+    <article class="essay-card">
+      <small>02 / FOLLOW-THROUGH</small>
+      <h3>把承诺变成日常兑现</h3>
+      <p>肯尼亚三家医院工会促使院方与财政部门联手排期结清欠款；伦敦地铁司机以暂缓行动换来排班继续磋商。赢得协议只是第一步，持续核对工资单、增编到岗与免遭报复保障，才能让成果真正扎根日常。</p>
+      <div class="essay-refs">
+        <button type="button" data-open="8">肯尼亚医院</button>
+        <button type="button" data-open="6">伦敦地铁</button>
+      </div>
+    </article>
+    <article class="essay-card">
+      <small>03 / SOLIDARITY</small>
+      <h3>从单点博弈到跨国共振</h3>
+      <p>无论是西班牙时隔 14 年重启全国总罢工、爱尔兰 30 万人齐步走上街头，还是 25 国港口与 20 国电商仓的同步呼应，青年学生、平台零工与传统产业工人正在汇成更具活力的新一轮国际协同。</p>
+      <div class="essay-refs">
+        <button type="button" data-open="17">西班牙</button>
+        <button type="button" data-open="16">爱尔兰</button>
+        <button type="button" data-open="19">土耳其港口</button>
+      </div>
+    </article>
+  </div>
+
+  <footer>
+    <span>劳动现场 · 2026 国际工人运动蓬勃现场（20 国档案，截至 2026-12-19）。版画主视觉由 AI 生成，12 帧实拍图均附原始出处。</span>
+    <div class="foot-acts">
+      <a href="assets/hero-full.jpg" download="国际工人运动-复古海报.jpg">下载复古海报</a>
+      <a href="assets/labor_poster_2026_detailed.png" download="2026国际工人运动详表海报.png">下载 2K 详表海报</a>
+      <a href="#">回到顶部 ↑</a>
+    </div>
+  </footer>
+</main>
+
+<!-- Bright Editorial Detail Drawer -->
+<div class="mask" id="mask"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="国家档案详情">
+  <div class="dr-head">
+    <div>
+      <small id="drMeta">—</small>
+      <h2 id="drTitle">—</h2>
+    </div>
+    <button type="button" class="dr-close" id="drClose">关闭 ✕</button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot">
+    <button type="button" class="dr-btn" id="drPrev">← 上一国</button>
+    <span style="font-size:12.5px;font-weight:700;color:var(--ink-mute)" id="drIdx">1 / 20</span>
+    <button type="button" class="dr-btn" id="drNext">下一国 →</button>
+  </div>
+</aside>
+
+<!-- Full-Color Lightbox -->
+<div class="lb-mask" id="lbMask" role="dialog" aria-modal="true" aria-label="全彩大图预览">
+  <div class="lb-box">
+    <div class="lb-top">
+      <b id="lbTitle">现场影像</b>
+      <div class="lb-acts">
+        <button type="button" id="lbPrev">←</button>
+        <button type="button" id="lbNext">→</button>
+        <a id="lbDl" href="#" download>保存原图 ↓</a>
+        <button type="button" id="lbClose">关闭 ✕</button>
+      </div>
+    </div>
+    <div class="lb-stage"><img id="lbImg" src="" alt=""></div>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+const GALLERY = [
+  { idx:0,  src:'assets/photo-kr.jpg', country:'韩国', title:'工会集会', cap:'国际运输工人联合会首尔地铁报道配图，拍摄日期未注明。', url:'https://www.itfglobal.org/ja/node/202565', srcname:'ITF' },
+  { idx:9,  src:'assets/photo-za.jpg', country:'南非', title:'工人举牌要求加薪', cap:'禽肉加工厂工人举起写有工资和奖金诉求的标语。', url:'https://www.enca.com/news/striking-festive-chicken-workers-await-bonuses', srcname:'eNCA' },
+  { idx:10, src:'assets/photo-ca.jpg', country:'加拿大', title:'亚马逊仓库工会成员', cap:'2024 年工会组织活动资料照。', url:'https://www.unifor.org/news/all-news/workers-amazon-win-right-vote-forming-a-union-unifor', srcname:'Unifor' },
+  { idx:4,  src:'assets/photo-de.jpg', country:'德国', title:'仓库外的工会旗帜', cap:'欧洲新闻台 2021 年报道资料照。', url:'https://www.euronews.com/next/2021/11/01/amazon-workers-in-germany-go-on-strike-over-pay-rises', srcname:'Euronews' },
+  { idx:6,  src:'assets/photo-uk.jpg', country:'英国', title:'伦敦地铁列车停靠车场', cap:'2026 年 6 月 2 日资料照，路透社。', url:'https://malaysia.news.yahoo.com/london-tube-drivers-suspend-winter-191350899.html', srcname:'Reuters / Yahoo' },
+  { idx:7,  src:'assets/photo-gr.jpg', country:'希腊', title:'海上渡轮', cap:'海员工会行动公告配图，展示日常航运。', url:'https://www.itfglobal.org/ja/node/202585', srcname:'ITF' },
+  { idx:13, src:'assets/photo-ar.jpg', country:'阿根廷', title:'机场停机坪', cap:'航空业背景图，未显示航班取消情况。', url:'https://www.riotimesonline.com/argentina-calls-airport-strike-talks-monday/', srcname:'The Rio Times' },
+  { idx:3,  src:'assets/photo-it.jpg', country:'意大利', title:'全国总罢工动员海报', cap:'工会发布的 11 月 20 日行动宣传材料。', url:'https://www.nidil.cgil.it/sciopero-generale-20-novembre/', srcname:'NIdiL CGIL', poster:true },
+  { idx:12, src:'assets/photo-br.jpg', country:'巴西', title:'钻井工人线上大会', cap:'工会发布的 Braserv 员工大会截图。', url:'https://fup.org.br/na-luta-por-act-decente-trabalhadores-da-braserv-aprovam-greve-por-tempo-indeterminado/', srcname:'FUP' },
+  { idx:1,  src:'assets/photo-in.jpg', country:'印度 · 新德里', title:'亚马逊工人举起横幅', cap:'UNI 跨国行动公告配图，拍摄日期未注明。', url:'https://uniglobalunion.org/news/map26/', srcname:'UNI 全球工会' },
+  { idx:5,  src:'assets/photo-pt.jpg', country:'葡萄牙 · 10月', title:'客服员工门前集会', cap:'Concentrix 员工在此前一轮罢工中要求加薪、改善工作条件。', url:'https://uniglobalunion.org/news/concentrix-workers-in-portugal-on-strike/', srcname:'UNI 全球工会' },
+  { idx:8,  src:'assets/photo-ke.jpg', country:'肯尼亚 · 内罗毕', title:'医院劳资协议公布', cap:'卫生部 12 月 1 日通报配图，参与协商的代表展示协议。', url:'https://www.health.go.ke/index.php/node/2771', srcname:'肯尼亚卫生部' }
+];
+
+const CASES = [
+  { area:'亚洲', country:'韩国', date:'11.25', sort:1125, sector:'首尔地铁', status:'初步协议', kind:'win',
+    sum:'首班车前取消罢工，初步协议包括加薪3.5%、增聘500人。',
+    src:'<a target="_blank" rel="noopener" href="https://www.itfglobal.org/ja/node/202565">国际运输工人联合会</a>',
+    q:'首班车开出前，双方谈妥了什么？',
+    fact:'首尔地铁原定从首班车开始无限期罢工。国际运输工人联合会记录的谈判结束时间是凌晨2时40分。两家工会随后撤回行动计划。',
+    op:'增聘与加薪同样关键。加薪影响个人收入，增聘才有可能改变每班人手。若招聘只是填补流失岗位，加班压力仍需持续核查。',
+    watch:'核对正式协议、净增人数及一线班组的加班时数。' },
+  { area:'亚洲', country:'印度', date:'12.01', sort:1201, sector:'跨行业工人', status:'集会', kind:'plan',
+    sum:'数千人在新德里集会，要求废除四部劳动法典，月最低工资定为4.2万卢比。',
+    src:'<a target="_blank" rel="noopener" href="https://theprint.in/india/thousands-of-workers-converge-at-delhis-ramlila-maidan-to-demand-repeal-of-labour-codes-minimum-wage/3114229/">印度报业托拉斯</a>',
+    q:'最低工资与劳动法为何一起被提出？',
+    fact:'印度工会中心组织了为期三天的动员。首日数千人聚集在新德里拉姆利拉广场，参与者还提出恢复农村就业保障计划的诉求。',
+    op:'三项诉求分别触及收入底线、劳动规则和工作机会，把不同行业的劳动者凝聚到了共同议程上。',
+    watch:'看劳动部门是否启动正式协商，以及工资提案覆盖哪些劳动者。' },
+  { area:'亚洲', country:'孟加拉国', date:'12.18', sort:1218, sector:'成衣制造', status:'堵路抗议', kind:'act',
+    sum:'萨瓦尔多家工厂工人封堵公路，要求月最低工资3万塔卡、停止用工黑名单。',
+    src:'<a target="_blank" rel="noopener" href="https://easternnewsline.com/news/transport/news/protesting-garment-workers-block-dhaka-aricha-highway-savar-4312766">Eastern Newsline</a>',
+    q:'能否在维权后继续找到工作？',
+    fact:'抗议者来自萨瓦尔多家成衣厂。工人选择达卡至阿里查公路表达诉求，除了工资，还要求停止使用用工黑名单。',
+    op:'保障维权后不被拉黑，与提高最低工资标准同样重要，直接决定基层发声的安全底线。',
+    watch:'关注独立调查、申诉渠道及被拒聘者能否获得救济。' },
+  { area:'欧洲', country:'意大利', date:'11.20', sort:1120, sector:'公共及私营部门', status:'总罢工号召', kind:'act',
+    sum:'意大利总工会号召总罢工，要求加薪、续签合同并冻结退休年龄上调。',
+    src:'<a target="_blank" rel="noopener" href="https://www.nidil.cgil.it/sciopero-generale-20-novembre/">意大利总工会下属 NIdiL</a>',
+    q:'工资和退休待遇如何一起谈？',
+    fact:'意大利总工会的动员覆盖公共和私营部门。工会还主张养老金充分随物价调整，通过税制改革减轻劳动者和退休人员负担。',
+    op:'这套主张把在职收入和退休购买力连在一起，既推动行业续约，也向公共预算施压。',
+    watch:'分开跟踪行业合同续签情况和养老金政策变动。' },
+  { area:'欧洲', country:'德国', date:'11.27', sort:1127, sector:'亚马逊物流', status:'工会号召', kind:'act',
+    sum:'服务业工会号召莱比锡等多地仓库停工，争取工会组织权与集体谈判权。',
+    src:'<a target="_blank" rel="noopener" href="https://uniglobalunion.org/news/map26/">全球服务业工会联合会 UNI</a>',
+    q:'为什么选在购物旺季行动？',
+    fact:'德国服务业工会在黑色星期五号召多地亚马逊仓库员工采取行动，涉及莱比锡、多特蒙德和科布伦茨等地。',
+    op:'订单最密集的节点往往谈判杠杆最高，多仓同步发声直接放大了集体谈判诉求的可见度。',
+    watch:'看企业是否与工会进入正式谈判、谈判覆盖哪些仓库。' },
+  { area:'欧洲', country:'葡萄牙', date:'12.14–16', sort:1214, sector:'外包客服', status:'罢工', kind:'act',
+    sum:'Concentrix 员工继10月行动后再次罢工，要求提高工资、改善工作条件。',
+    src:'<a target="_blank" rel="noopener" href="https://uniglobalunion.org/news/concentrix-workers-in-portugal-on-strike/">UNI</a>',
+    q:'一杯咖啡与外包员工的购买力',
+    fact:'一名员工向UNI举例，楼下咖啡从0.70欧元涨到1.20欧元，自己的工资仍为1000欧元。工会还呼吁采购客服服务的客户企业承担责任。',
+    op:'把上游发包客户一并纳入责任讨论，是外包服务业争取合理调薪的关键突破口。',
+    watch:'核对底薪、餐补和绩效条件有没有写进新协议。' },
+  { area:'欧洲', country:'英国', date:'12.15', sort:1215, sector:'伦敦地铁', status:'暂缓罢工', kind:'win',
+    sum:'围绕工作安排的谈判有进展，司机工会暂缓圣诞节前和次年1月的罢工。',
+    src:'<a target="_blank" rel="noopener" href="https://malaysia.news.yahoo.com/london-tube-drivers-suspend-winter-191350899.html">路透社／Yahoo</a>',
+    q:'暂缓罢工意味着争议解决了吗？',
+    fact:'伦敦交通局与铁路、海运和运输工人工会围绕司机工作安排持续磋商。交通局欢迎暂缓决定，并表示将继续讨论调整方案。',
+    op:'乘客短期内避免了出行干扰，司机也保留了继续在谈判桌上优化排班与休息时间的空间。',
+    watch:'关注最终排班文本、员工表决和下一轮协商结果。' },
+  { area:'欧洲', country:'希腊', date:'12.21–22', sort:1221, sector:'海运', status:'预告', kind:'plan',
+    sum:'海员工会计划全国警告性罢工48小时，要求足额支付工资、履行集体协议。',
+    src:'<a target="_blank" rel="noopener" href="https://www.itfglobal.org/ja/node/202585">国际运输工人联合会</a>',
+    q:'已经有集体协议，为何还要预告停工？',
+    fact:'希腊海员工会联合会将行动定在12月21日至22日，覆盖各类船舶。国际和欧洲运输工人组织均表态支持。',
+    op:'这起行动直指既有条款的严格履约，提醒我们好协议还需要有力的监督执行机制。',
+    watch:'查验行动是否发生、工资是否补齐及双方如何监督执行。' },
+  { area:'非洲', country:'肯尼亚', date:'12.01', sort:1201.5, sector:'肯雅塔国家医院', status:'协议后暂停', kind:'win',
+    sum:'院方与三家工会商定处理欠薪、养老金和晋升问题，工会随即暂停行动。',
+    src:'<a target="_blank" rel="noopener" href="https://www.health.go.ke/index.php/node/2771">肯尼亚卫生部</a>',
+    q:'重返岗位后，欠款何时到账？',
+    fact:'据肯尼亚卫生部，协议还涉及缴费、合同转换以及保护合法参与行动的员工免遭报复。院方承诺与卫生部和财政部门共同解决资金问题。',
+    op:'三家工会联合发声促成了明确的清欠与反报复承诺，后续跟踪到账进度将让成果真正落袋。',
+    watch:'跟踪分批付款记录、养老金缴费和员工申诉处理情况。' },
+  { area:'非洲', country:'南非', date:'12.18', sort:1218.5, sector:'禽肉加工', status:'罢工僵局', kind:'act',
+    sum:'工人要求月薪1.35万兰特、医疗保障及防护用品，企业称无力承担。',
+    src:'<a target="_blank" rel="noopener" href="https://www.enca.com/news/striking-festive-chicken-workers-await-bonuses">eNCA</a>',
+    q:'工资争议背后还有谁能代表工人',
+    fact:'工人称公共诊所出具的病假证明不被接受。Festive Chicken 表示无力承担所提条件，也不承认代表罢工者的 Simunye 工人论坛。',
+    op:'除了薪酬标准，争取工友代表资格、病假认可与基本防护用品，同样是尊严劳动的底线。',
+    watch:'关注代表资格、病假证明规则及防护用品发放。' },
+  { area:'北美', country:'加拿大', date:'11.13', sort:1113, sector:'亚马逊仓库', status:'仲裁定约', kind:'win',
+    sum:'约800人获三年集体协议，期末时薪升至29加元，遣散费最高18周工资。',
+    src:'<a target="_blank" rel="noopener" href="https://uniglobalunion.org/news/map26/">UNI</a>',
+    q:'一份三年合同怎样影响不同工龄的员工？',
+    fact:'独立仲裁员为不列颠哥伦比亚省德尔塔市的YVR2仓库确定协议条款。工会Unifor代表员工，工龄满十年者另获一周假期。',
+    op:'这是本期条款最扎实的里程碑式突破：明确的 29 加元期末时薪、18 周遣散上限与工龄假期，为全球电商仓库提供了可参照的样本。',
+    watch:'对照分年工资表、工龄门槛和实际工资单。' },
+  { area:'北美', country:'美国', date:'12.10', sort:1210, sector:'高校研究生雇员', status:'批准合同', kind:'win',
+    sum:'乔治·华盛顿大学研究生雇员以压倒性多数批准首份集体协议。',
+    src:'<a target="_blank" rel="noopener" href="https://aflcio.org/2026/12/10/worker-wins-now-we-have-seat-table">美国劳联产联</a>',
+    q:'研究生作为雇员，如何参与集体谈判？',
+    fact:'美国劳联产联12月10日的汇总称，服务业雇员国际工会第500地方分会代表乔治·华盛顿大学研究生雇员参与谈判，协议获得压倒性多数支持。',
+    op:'青年学术劳动者通过集体谈判拿到首份合同，为高校助教与科研群体建立了全新的谈判席位。',
+    watch:'核对合同覆盖对象、资助期限、薪酬和申诉条款。' },
+  { area:'南美', country:'巴西', date:'12.08', sort:1208, sector:'陆上钻井服务', status:'表决授权', kind:'plan',
+    sum:'Braserv 工人大会否决资方合同方案，通过无限期罢工提议。',
+    src:'<a target="_blank" rel="noopener" href="https://fup.org.br/na-luta-por-act-decente-trabalhadores-da-braserv-aprovam-greve-por-tempo-indeterminado/">巴西石油工人联合会</a>',
+    q:'82.3%的反对票到底反对什么？',
+    fact:'据巴西石油工人联合会，164名工人参加大会，82.3%否决了资方还价。工人要求工资和餐食补贴均上调10%。',
+    op:'高比例否决与罢工授权展现了油服一线工人清晰的诉求——不仅要基本工资涨幅，也要实实在在的餐补改善。',
+    watch:'追踪企业下一轮报价、工会通知和实际开工情况。' },
+  { area:'南美', country:'阿根廷', date:'12.22 起', sort:1222, sector:'机场公共服务', status:'预告', kind:'plan',
+    sum:'公共雇员工会因薪酬争议计划分时停工，21日安排听证，航班影响待定。',
+    src:'<a target="_blank" rel="noopener" href="https://www.riotimesonline.com/argentina-calls-airport-strike-talks-monday/">The Rio Times</a>',
+    q:'航班列入风险清单会被取消吗？',
+    fact:'公共雇员工会ATE列出可能受影响的航班。主管部门要求提交各机场行动时段、最低服务人员和设备安排。',
+    op:'分时停工预告既向听证会释放明确压力，也兼顾最低公共服务安排，具体走向看21日听证结果。',
+    watch:'对照12月21日听证结果和航空公司实际运行记录。' },
+  { area:'大洋洲', country:'澳大利亚', date:'12.19 起', sort:1219, sector:'西澳能源运输', status:'预告', kind:'plan',
+    sum:'K&S 工人计划停工36小时，争取补发工资、公平加薪和就业保障。',
+    src:'<a target="_blank" rel="noopener" href="https://www.twu.com.au/wp-content/uploads/2026/12/KS-energy-wa.pdf#page=1">澳大利亚运输工人工会</a>',
+    q:'为什么追补工资与未来涨幅都重要？',
+    fact:'澳大利亚运输工会西澳分部的通知将36小时停工与限制部分文书工作结合，要求缩小与其他运输企业员工的工资差距。',
+    op:'把“追补工资”写进谈判清单，能有效防止拖延谈判消耗工人的实际收入。',
+    watch:'比较工资生效日、追补区间以及对临时员工的适用范围。' },
+  { area:'大洋洲', country:'新西兰', date:'12.19–20', sort:1219.5, sector:'宜家零售与仓储', status:'预告', kind:'plan',
+    sum:'奥克兰约300名工会会员计划第三轮停工，争取周末工作额外津贴。',
+    src:'<a target="_blank" rel="noopener" href="https://www.scoop.co.nz/stories/BU2612/S00250/grinch-of-the-year-awarded-as-ikea-workers-announce-third-strike-action.htm">Workers First／Scoop</a>',
+    q:'周末班该值多少钱？',
+    fact:'工会称，奥克兰宜家门店和外部仓库的会员投票支持12月19日至20日的两天行动。这是工会公布的第三轮行动计划。',
+    op:'零售与仓储员工坚持为周末轮班争取额外津贴，让“牺牲家庭休息时间”获得应有的回报。',
+    watch:'核对周末津贴倍率、适用班次及兼职人员待遇。' },
+  { area:'欧洲', country:'爱尔兰', date:'10.14', sort:1014, sector:'公共部门', status:'24h总罢工', kind:'act',
+    sum:'逾30万名公共部门员工停工24小时，学校与法院大面积关闭，取消约15万例非紧急医疗预约。',
+    src:'<span>公开综合报道（2026.10）</span>',
+    q:'为何爆发 2009 年以来最大单日罢工？',
+    fact:'10月14日，爱尔兰医疗、教育与司法系统逾30万人停工24小时，抗议实际工资长期落后于通胀。',
+    op:'跨医疗、教育与司法的三十万人齐步停工，展现出公共部门极强的跨行业凝聚力。',
+    watch:'追踪政府下一轮公共部门薪资框架与医疗预约补排进度。' },
+  { area:'欧洲', country:'西班牙', date:'11.11', sort:1111, sector:'全国跨行业', status:'24h总罢工', kind:'act',
+    sum:'UGT 与 CCOO 联合发起14年来首次全国大罢工，抗议生活成本与劳动政策，多地交通停摆。',
+    src:'<span>公开综合报道（2026.11）</span>',
+    q:'时隔 14 年重启全国总罢工释放了什么信号？',
+    fact:'11月11日，马德里与巴塞罗那多条干道及铁路航空受阻；年末巴塞罗那机场安检争议仍在持续推进谈判。',
+    op:'两大总工会时隔十四年再度携手全国动员，把生活成本与劳动权益重新推回全国议程中心。',
+    watch:'观察年底机场安检谈判及政府对生活成本补贴的回应。' },
+  { area:'欧洲', country:'法国', date:'10–12月', sort:1115, sector:'学生/交通/机场', status:'多轮行动', kind:'act',
+    sum:'CGT 与高校学生联动反对削减公共预算；12月中旬巴黎戴高乐及奥利机场一度排期停工。',
+    src:'<span>公开综合报道（2026 Q4）</span>',
+    q:'学生运动为何与传统工会合流？',
+    fact:'自9月底至11月，法国从教育条件抗议扩散为反削减公共开支的全国行动日；12月中旬部分巴黎机场排期在谈判后达成妥协。',
+    op:'青年学生与产业工会的并肩行动，为传统工运注入了充沛的年轻朝气与社会声量。',
+    watch:'核对最终教育与公共预算案，以及假日航运的实际执行情况。' },
+  { area:'亚洲', country:'土耳其', date:'10.30', sort:1030, sector:'港口码头', status:'反战联合行动', kind:'act',
+    sum:'伊斯坦布尔海达尔帕夏及梅尔辛港响应25国行动日，反对港口基础设施被用于军火运输。',
+    src:'<span>WFTU / 公开综合报道</span>',
+    q:'港口工人如何介入跨国反战议题？',
+    fact:'10月底，土耳其码头工会与全球25国约100座港口同步发声；国内金属、纺织与矿业亦伴随抗通胀分散行动。',
+    op:'站在国际物流咽喉的码头工人跨国携手，展现出超越单一企业的国际主义担当。',
+    watch:'跟进港口后续航运安全协议与本地制造业薪资谈判。' }
+];
+
+const $ = id => document.getElementById(id);
+let curArea = '全部', curQ = '', curIdx = 0, curLb = 0;
+
+/* Area Tabs */
+const areas = ['全部', ...new Set(CASES.map(c => c.area))];
+$('areaTabs').innerHTML = areas.map(a => {
+  const n = a === '全部' ? CASES.length : CASES.filter(c => c.area === a).length;
+  return `<button type="button" class="tab${a === '全部' ? ' on' : ''}" data-area="${a}">${a} (${n})</button>`;
+}).join('');
+
+function renderList() {
+  const kw = curQ.trim().toLowerCase();
+  const rows = CASES.map((c, i) => ({ c, i }))
+    .sort((a, b) => a.c.sort - b.c.sort)
+    .filter(({ c }) => (curArea === '全部' || c.area === curArea) && (!kw || [c.area, c.country, c.date, c.sector, c.status, c.sum, c.q, c.fact, c.op].join(' ').toLowerCase().includes(kw)));
+
+  $('countMeta').textContent = `显示 ${rows.length} / ${CASES.length} 个国家/地区 · 点击任意一行展开详录`;
+  $('listWrap').innerHTML = rows.length ? rows.map(({ c, i }) => {
+    const cls = c.kind === 'win' ? 'tag-win' : c.kind === 'act' ? 'tag-act' : 'tag-plan';
+    return `<div class="row" data-open="${i}">
+      <span class="r-date">${c.date}</span>
+      <span class="r-country">${c.country}</span>
+      <span class="r-sector">${c.sector}</span>
+      <span class="r-sum">${c.sum}</span>
+      <span class="r-tag ${cls}">${c.status}</span>
+    </div>`;
+  }).join('') : '<div style="padding:32px;text-align:center;color:var(--ink-mute)">没有匹配的记录，请更换关键词或切换大区。</div>';
+}
+
+/* Vivid Full-Color Gallery */
+$('galleryGrid').innerHTML = GALLERY.map((g, gi) => `
+  <article class="photo-card" data-lb="${gi}">
+    <div class="photo-frame">
+      <img loading="lazy" class="${g.poster ? 'poster-fit' : ''}" src="${g.src}" alt="${g.title}">
+      <span class="photo-loc">${g.country}</span>
+    </div>
+    <div class="photo-body">
+      <h3>${g.title}</h3>
+      <p>${g.cap}</p>
+      <div class="src">图源 · ${g.srcname}（点击查看大图）</div>
+    </div>
+  </article>
+`).join('');
+
+/* Drawer */
+const mask = $('mask'), drawer = $('drawer');
+function openDrawer(idx) {
+  curIdx = (idx + CASES.length) % CASES.length;
+  const c = CASES[curIdx];
+  const gi = GALLERY.findIndex(g => g.idx === curIdx);
+  const pic = gi >= 0 ? `<figure class="dr-pic" data-lb="${gi}"><img src="${GALLERY[gi].src}" alt="${GALLERY[gi].title}"><figcaption>${GALLERY[gi].cap}（点击查看大图）</figcaption></figure>` : '';
+  $('drMeta').textContent = `${c.area} · ${c.date} · ${c.sector} · ${c.status}`;
+  $('drTitle').textContent = c.country;
+  $('drIdx').textContent = `${curIdx + 1} / ${CASES.length}`;
+  $('drBody').innerHTML = `${pic}
+    <div class="dr-q">${c.q}</div>
+    <p class="dr-p">${c.sum}${c.fact}</p>
+    <div class="dr-op"><b>编辑短评</b><p>${c.op}</p></div>
+    <div class="dr-watch"><b>后续观察</b>${c.watch}</div>
+    <div class="dr-src">原始出处：${c.src}</div>`;
+  mask.classList.add('open');
+  drawer.classList.add('open');
+}
+function closeDrawer() { mask.classList.remove('open'); drawer.classList.remove('open'); }
+$('drClose').onclick = closeDrawer;
+mask.onclick = closeDrawer;
+$('drPrev').onclick = () => openDrawer(curIdx - 1);
+$('drNext').onclick = () => openDrawer(curIdx + 1);
+
+/* Lightbox */
+const lbMask = $('lbMask');
+function openLb(gi) {
+  curLb = (gi + GALLERY.length) % GALLERY.length;
+  const g = GALLERY[curLb];
+  $('lbTitle').textContent = `${g.country} · ${g.title}（${curLb + 1}/${GALLERY.length}）`;
+  $('lbImg').src = g.src;
+  $('lbImg').alt = g.title;
+  $('lbDl').href = g.src;
+  $('lbDl').setAttribute('download', g.src.split('/').pop());
+  $('lbCap').innerHTML = `${g.cap} <a href="${g.url}" target="_blank" rel="noopener">查看原始出处 · ${g.srcname} ↗</a>`;
+  lbMask.classList.add('open');
+}
+function closeLb() { lbMask.classList.remove('open'); }
+$('lbClose').onclick = closeLb;
+$('lbPrev').onclick = () => openLb(curLb - 1);
+$('lbNext').onclick = () => openLb(curLb + 1);
+lbMask.onclick = e => { if (e.target === lbMask) closeLb(); };
+
+document.addEventListener('click', e => {
+  const lb = e.target.closest('[data-lb]');
+  if (lb) { openLb(Number(lb.dataset.lb)); return; }
+  const op = e.target.closest('[data-open]');
+  if (op) { openDrawer(Number(op.dataset.open)); return; }
+  const tb = e.target.closest('[data-area]');
+  if (tb) {
+    curArea = tb.dataset.area;
+    document.querySelectorAll('#areaTabs .tab').forEach(b => b.classList.toggle('on', b === tb));
+    renderList();
+  }
+});
+$('qInput').addEventListener('input', e => { curQ = e.target.value; renderList(); });
+addEventListener('keydown', e => {
+  if (lbMask.classList.contains('open')) {
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') openLb(curLb - 1);
+    if (e.key === 'ArrowRight') openLb(curLb + 1);
+  } else if (drawer.classList.contains('open')) {
+    if (e.key === 'Escape') closeDrawer();
+    if (e.key === 'ArrowLeft') openDrawer(curIdx - 1);
+    if (e.key === 'ArrowRight') openDrawer(curIdx + 1);
+  }
+});
+
+/* Scroll progress & active nav */
+const ids = ['cases', 'gallery', 'review'];
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  $('prog').style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
+  const cur = ids.filter(id => $(id).getBoundingClientRect().top < innerHeight * .36).pop();
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + cur));
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', onScroll);
+
+renderList();
+onScroll();
+</script>
+</body>
+</html>
