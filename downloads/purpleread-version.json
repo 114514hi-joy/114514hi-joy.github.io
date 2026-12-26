@@ -1,0 +1,6 @@
+{
+  "versionCode": 2,
+  "versionName": "2.0.0-compose",
+  "apkUrl": "https://114514hi-joy.github.io/downloads/purpleread-wear.apk",
+  "changelog": "迁移至官方 Jetpack Compose for Wear OS (Material 3 Expressive)；支持番茄官方 CENC 解密听书、8档倍速、范围/长按批量选章下载、实时下载进度环及设置内检查更新。"
+}
