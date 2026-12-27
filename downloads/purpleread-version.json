@@ -1,8 +1,8 @@
 {
-  "versionCode": 6,
-  "versionName": "2.3.0-compose",
-  "sizeBytes": 5867361,
+  "versionCode": 7,
+  "versionName": "2.3.1-compose",
+  "sizeBytes": 4447197,
   "date": "2026-12-27",
   "apkUrl": "https://114514hi-joy.github.io/downloads/purpleread-wear.apk",
-  "changelog": "新增前台听书服务与原生 MediaSession（息屏/退回表盘持续播放、系统媒体控制与蓝牙耳机切章/暂停）；新增睡前定时关闭（15/30/60 分钟与播完本章）；小说与漫画均支持精确滚动断点记忆；小说新增轻点翻页与长按快捷菜单（就地调字号 A-/A+、切换主题与轻点翻页开关）。"
+  "changelog": "扩展安卓系统兼容范围至 Android 7.1 – Android 15（minSdk 25 / targetSdk 35，保持 armeabi-v7a）；为前台听书服务补齐 API 26 通知渠道与前台启动兼容守卫；Android 13+ 首次启动自动申请通知权限以正常显示媒体控制通知；启用 dex 压缩使 R8 安装包瘦身至 4.24 MB。"
 }
