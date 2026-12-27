@@ -1,8 +1,8 @@
 {
-  "versionCode": 18,
-  "versionName": "2.5.4-compose",
-  "sizeBytes": 4471145,
+  "versionCode": 19,
+  "versionName": "2.6.0-compose",
+  "sizeBytes": 4478597,
   "date": "2026-12-27",
   "apkUrl": "https://114514hi-joy.github.io/downloads/purpleread-wear.apk",
-  "changelog": "v2.5.4-compose：新增每章已看/看到N%/已听/听到m:ss目录进度与跨重启听书自动续播；下载页新增已下载勾选锁定、分场景3~4路并发加速、64KB缓冲与实时速度显示；彻底修复离线漫画幽灵缓存并优先秒开本地图片；重做下载管理为小说/漫画/音频按书分组封面卡片（点封面进详情、长按二次确认防误删）；设置页新增可自由开关的后台保活前台服务。"
+  "changelog": "v2.6.0-compose：新增免登录「问题反馈」（设置 → 问题反馈），提交后实时同步至个人网站反馈看板（默认「未解决」，修复后由开发者标为「已解决」）；新手引导页第 4 步新增简短入口提示。"
 }
