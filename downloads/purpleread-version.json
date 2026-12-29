@@ -1,9 +1,9 @@
 {
-  "versionCode": 22,
-  "versionName": "2.8.0",
-  "sizeBytes": 4756317,
-  "sha256": "ad4c4061e4e45e5fb7be3aa2d5eb0d06b4da42cce92ae1f38adb871c5c20d4c5",
+  "versionCode": 23,
+  "versionName": "2.8.1",
+  "sizeBytes": 4762393,
+  "sha256": "7055532cef69e79173e5c00a49f4fe0225450981183d291c3d2152f95bd71689",
   "date": "2026-12-29",
   "apkUrl": "https://114514hi-joy.github.io/downloads/purpleread-wear.apk",
-  "changelog": "v2.8.0：全面升级纯正 Wear OS Material 3 Expressive 组件（EdgeButton 贴边弧形按钮、SurfaceTransformation 圆弧缩放变形、ButtonGroup/TextToggleButton、AlertDialog、Card/TitleCard、LinearProgressIndicator），修复圆表裁切、文字截断及漫画放大纵向滑动，并更换全新高清 PNG 图标。"
+  "changelog": "v2.8.1：冷启动耗时优化至约 1.8 秒（延迟更新检查、缓存首页状态与书源清单）；修复平凡文学、唐三中文网、碧曲书库、黄易小说正文与详情解析及 MyACG 详情封面/简介回填；默认关闭 TLS 握手失败的 ESJ Zone；搜索页书源切换改用 RadioButton 单选高亮，修复首页「继续阅读」按钮文字被挤压。"
 }
