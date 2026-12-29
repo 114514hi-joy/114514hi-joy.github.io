@@ -5,5 +5,5 @@
   "sha256": "ad4c4061e4e45e5fb7be3aa2d5eb0d06b4da42cce92ae1f38adb871c5c20d4c5",
   "date": "2026-12-29",
   "apkUrl": "https://114514hi-joy.github.io/downloads/purpleread-wear.apk",
-  "changelog": "v2.8.0：全面升级纯正 Wear OS Material 3 Expressive 组件（EdgeButton 贴边弧形按钮、SurfaceTransformation 圆弧变形、ButtonGroup/TextToggleButton、AlertDialog、Card/TitleCard、LinearProgressIndicator），修复圆表裁切与文字截断及漫画放大纵向滑动；更换高清 PNG 图标；设置新增「打赏作者」页与微信纯净赞赏码（支持点击全屏放大扫码）。"
+  "changelog": "v2.8.0：全面升级纯正 Wear OS Material 3 Expressive 组件（EdgeButton 贴边弧形按钮、SurfaceTransformation 圆弧缩放变形、ButtonGroup/TextToggleButton、AlertDialog、Card/TitleCard、LinearProgressIndicator），修复圆表裁切、文字截断及漫画放大纵向滑动，并更换全新高清 PNG 图标。"
 }
